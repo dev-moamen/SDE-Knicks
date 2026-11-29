@@ -10,6 +10,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class JavaFX extends Application{
@@ -22,14 +23,18 @@ public class JavaFX extends Application{
 	public void start(Stage stage) throws IOException, SQLException {
 	    springContext = SpringApplication.run(SpringInit.class);
 
-        scene = new Scene(loadFXML("/javafxml/IntroductionScreen"), 800, 800);
+        Font.loadFont(
+                JavaFX.class.getResourceAsStream("/javafxml/fonts/NotoSans-CondensedBlack.ttf"), 12);
+
+        scene = new Scene(loadFXML("/javafxml/IntroductionScreen"), 1180, 820);
         scene.getStylesheets().add(
                 JavaFX.class.getResource("/javafxml/app.css").toExternalForm());
         stage.setScene(scene);
         stage.setTitle("Parkify");
-        stage.setMinWidth(800);
-        stage.setMinHeight(800);
+        stage.setMinWidth(1024);
+        stage.setMinHeight(700);
         stage.show();
+        stage.centerOnScreen();
     }
 
     @Override
