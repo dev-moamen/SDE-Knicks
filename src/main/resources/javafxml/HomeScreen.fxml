@@ -5,52 +5,186 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" prefHeight="800.0" prefWidth="800.0"
+<BorderPane styleClass="screen" prefHeight="820.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="schoolProject.Knicks.Controllers.HomeScreenController">
     <top>
-        <HBox styleClass="header">
+        <HBox styleClass="app-bar" alignment="CENTER_LEFT">
             <children>
+                <HBox styleClass="brand-lockup" alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label styleClass="brand-mark" text="P"/>
+                        <Label styleClass="brand-word" text="Parkify"/>
+                    </children>
+                </HBox>
+                <Region styleClass="app-bar-divider"/>
                 <Button fx:id="homeScreenBack"
                         mnemonicParsing="false"
                         onAction="#switchToIntroductionScreen"
-                        styleClass="btn, btn-back"
-                        text="Back"/>
-                <Label alignment="CENTER" maxWidth="Infinity" styleClass="title" text="Parkify"
-                       HBox.hgrow="ALWAYS"/>
-                <Region styleClass="header-spacer"/>
+                        styleClass="btn-back"
+                        text="←  Back"/>
+                <Label styleClass="app-bar-context" text="DRIVER APP"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="app-bar-meta" text="LIVE PARKING"/>
             </children>
         </HBox>
     </top>
     <center>
-        <VBox styleClass="content">
+        <StackPane styleClass="canvas">
             <children>
-                <VBox styleClass="card">
+                <VBox styleClass="page" maxWidth="1120.0" maxHeight="Infinity" alignment="TOP_LEFT">
                     <children>
-                        <Label styleClass="eyebrow" text="WELCOME TO PARKIFY"/>
-                        <Label styleClass="section-title" text="Where would you like to go?"/>
-                        <Label styleClass="subtitle" text="Manage your vehicles, find a space, and keep track of your visits." wrapText="true" maxWidth="390.0"/>
-                        <Button fx:id="myProfile"
-                                mnemonicParsing="false"
-                                onAction="#switchToMyProfileScreen"
-                                styleClass="btn, btn-nav"
-                                text="My Profile"/>
-                        <Button fx:id="parkingLot"
-                                mnemonicParsing="false"
-                                onAction="#switchToParkingLotScreen"
-                                styleClass="btn, btn-nav, btn-nav-primary"
-                                text="Find a parking space"/>
-                        <Button fx:id="myReservations"
-                                mnemonicParsing="false"
-                                onAction="#switchToMyReservationsScreen"
-                                styleClass="btn, btn-nav"
-                                text="My Reservations"/>
+                        <VBox styleClass="page-header">
+                            <children>
+                                <Label styleClass="eyebrow" text="01 / DRIVER DIRECTORY"/>
+                                <Label styleClass="page-title" text="Where to?" wrapText="true"/>
+                                <Label styleClass="page-subtitle" wrapText="true"
+                                       text="Manage your vehicles, find a space, and keep track of your visits."/>
+                            </children>
+                        </VBox>
+
+                        <HBox styleClass="home-main" VBox.vgrow="ALWAYS">
+                            <children>
+                                <VBox styleClass="home-hero" HBox.hgrow="ALWAYS"
+                                      maxWidth="Infinity" maxHeight="Infinity">
+                                    <children>
+                                        <Label styleClass="home-hero-kicker"
+                                               text="DRIVER ENTRY  ·  LIVE AVAILABILITY"/>
+                                        <Label styleClass="home-hero-title" text="Find a parking space"
+                                               wrapText="true" maxWidth="560.0"/>
+                                        <Label styleClass="home-hero-copy" wrapText="true" maxWidth="440.0"
+                                               text="Choose a floor, see what's free, and reserve your spot before you drive in."/>
+                                        <HBox styleClass="home-stats">
+                                            <children>
+                                                <VBox styleClass="home-stat">
+                                                    <children>
+                                                        <Label styleClass="home-stat-value" text="4"/>
+                                                        <Label styleClass="home-stat-label" text="FLOORS"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox styleClass="home-stat">
+                                                    <children>
+                                                        <Label styleClass="home-stat-value" text="€2.50"/>
+                                                        <Label styleClass="home-stat-label" text="FROM / HOUR"/>
+                                                    </children>
+                                                </VBox>
+                                                <VBox styleClass="home-stat">
+                                                    <children>
+                                                        <Label styleClass="home-stat-value" text="LIVE"/>
+                                                        <Label styleClass="home-stat-label" text="BAY STATUS"/>
+                                                    </children>
+                                                </VBox>
+                                            </children>
+                                        </HBox>
+                                        <Region VBox.vgrow="ALWAYS"/>
+                                        <HBox styleClass="home-levels">
+                                            <children>
+                                                <HBox styleClass="home-level" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="home-level-key, level-key-basement" text="B"/>
+                                                        <Label styleClass="home-level-name" text="Basement"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="home-level" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="home-level-key, level-key-ground" text="G"/>
+                                                        <Label styleClass="home-level-name" text="Ground"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="home-level" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="home-level-key, level-key-one" text="1"/>
+                                                        <Label styleClass="home-level-name" text="Level 1"/>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="home-level" HBox.hgrow="ALWAYS">
+                                                    <children>
+                                                        <Label styleClass="home-level-key, level-key-rooftop" text="R"/>
+                                                        <Label styleClass="home-level-name" text="Rooftop"/>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </HBox>
+                                        <Button fx:id="parkingLot"
+                                                mnemonicParsing="false"
+                                                onAction="#switchToParkingLotScreen"
+                                                styleClass="btn, btn-primary, home-hero-cta"
+                                                text="Open the map      →"
+                                                maxWidth="250.0"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="home-side">
+                                    <children>
+                                        <Label styleClass="eyebrow" text="YOUR ACCOUNT"/>
+                                        <Button fx:id="myReservations"
+                                                mnemonicParsing="false"
+                                                onAction="#switchToMyReservationsScreen"
+                                                styleClass="btn, nav-secondary, home-link"
+                                                text="My reservations      →"
+                                                maxWidth="Infinity"/>
+                                        <Button fx:id="myProfile"
+                                                mnemonicParsing="false"
+                                                onAction="#switchToMyProfileScreen"
+                                                styleClass="btn, nav-secondary, home-link"
+                                                text="My profile      →"
+                                                maxWidth="Infinity"/>
+                                        <Region VBox.vgrow="ALWAYS"/>
+                                        <Label styleClass="eyebrow" text="HOW IT WORKS"/>
+                                        <VBox styleClass="home-steps">
+                                            <children>
+                                                <HBox styleClass="home-step" alignment="TOP_LEFT">
+                                                    <children>
+                                                        <Label styleClass="home-step-num" text="01"/>
+                                                        <VBox spacing="2.0">
+                                                            <children>
+                                                                <Label styleClass="home-step-title" text="Choose a floor"/>
+                                                                <Label styleClass="home-step-copy" wrapText="true"
+                                                                       text="Every bay's status updates live."/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="home-step" alignment="TOP_LEFT">
+                                                    <children>
+                                                        <Label styleClass="home-step-num" text="02"/>
+                                                        <VBox spacing="2.0">
+                                                            <children>
+                                                                <Label styleClass="home-step-title" text="Pick a free spot"/>
+                                                                <Label styleClass="home-step-copy" wrapText="true"
+                                                                       text="See the rate before you reserve."/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="home-step" alignment="TOP_LEFT">
+                                                    <children>
+                                                        <Label styleClass="home-step-num" text="03"/>
+                                                        <VBox spacing="2.0">
+                                                            <children>
+                                                                <Label styleClass="home-step-title" text="Reserve your time"/>
+                                                                <Label styleClass="home-step-copy" wrapText="true"
+                                                                       text="Your total is calculated by started hour."/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+
+                        <Label styleClass="page-footnote"
+                               text="Live availability and prices are shown before you reserve."/>
                     </children>
                 </VBox>
             </children>
-        </VBox>
+        </StackPane>
     </center>
 </BorderPane>
