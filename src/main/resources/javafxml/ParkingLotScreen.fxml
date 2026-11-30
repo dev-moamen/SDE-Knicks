@@ -6,55 +6,97 @@
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" prefHeight="800.0" prefWidth="800.0"
+<BorderPane styleClass="screen" prefHeight="820.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="schoolProject.Knicks.Controllers.ParkingLotScreenController">
     <top>
-        <HBox styleClass="header">
+        <HBox styleClass="app-bar" alignment="CENTER_LEFT">
             <children>
+                <HBox styleClass="brand-lockup" alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label styleClass="brand-mark" text="P"/>
+                        <Label styleClass="brand-word" text="Parkify"/>
+                    </children>
+                </HBox>
+                <Region styleClass="app-bar-divider"/>
                 <Button fx:id="parkingLotScreenBack"
                         mnemonicParsing="false"
                         onAction="#switchToHomeScreen"
-                        styleClass="btn, btn-back"
-                        text="Back"/>
-                <Label alignment="CENTER" maxWidth="Infinity" styleClass="title" text="Parking Lot"
-                       HBox.hgrow="ALWAYS"/>
-                <Region styleClass="header-spacer"/>
+                        styleClass="btn-back"
+                        text="←  Back"/>
+                <Label styleClass="app-bar-context" text="PARKING LOT"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="app-bar-meta" text="PARKING MAP"/>
             </children>
         </HBox>
     </top>
     <center>
-        <VBox styleClass="content, lot-content">
+        <StackPane styleClass="canvas">
             <children>
-                <HBox styleClass="lot-topbar">
+                <VBox styleClass="page, lot-page" maxWidth="1120.0" maxHeight="Infinity" alignment="TOP_LEFT">
                     <children>
-                        <Label fx:id="floorTitle" styleClass="section-title" text="Parking lot"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="floorStats" styleClass="lot-stats" text=""/>
-                    </children>
-                </HBox>
-                <Label fx:id="floorSubtitle" styleClass="subtitle" text=""/>
-                <HBox fx:id="floorTabs" styleClass="floor-tabs"/>
-                <HBox styleClass="lot-legend">
-                    <children>
-                        <Label styleClass="legend-chip, legend-free" text="Free"/>
-                        <Label styleClass="legend-chip, legend-taken" text="In use"/>
-                        <Label styleClass="legend-chip, legend-closed" text="Closed"/>
-                        <Region HBox.hgrow="ALWAYS"/>
-                        <Label fx:id="priceNote" styleClass="legend" text=""/>
-                    </children>
-                </HBox>
-                <VBox styleClass="card, lot-card" VBox.vgrow="ALWAYS">
-                    <children>
-                        <GridPane fx:id="floorMap" alignment="CENTER" hgap="10.0" vgap="10.0"/>
-                        <Label styleClass="lot-hint"
-                               text="Select a free spot to reserve it. Availability reflects right now."/>
+                        <HBox styleClass="lot-header" alignment="BOTTOM_LEFT" spacing="24.0">
+                            <children>
+                                <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="eyebrow" text="02 / LIVE AVAILABILITY"/>
+                                        <Label fx:id="floorTitle" styleClass="page-title" text="Parking lot"/>
+                                        <Label fx:id="floorSubtitle" styleClass="page-subtitle" wrapText="true"/>
+                                    </children>
+                                </VBox>
+                                <Label fx:id="floorStats" styleClass="lot-stats" text=""/>
+                            </children>
+                        </HBox>
+
+                        <HBox fx:id="floorTabs" styleClass="floor-tabs" spacing="10.0"/>
+
+                        <HBox styleClass="lot-legend" spacing="18.0" alignment="CENTER_LEFT">
+                            <children>
+                                <HBox styleClass="legend-chip" spacing="8.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-dot, dot-free"/>
+                                        <Label styleClass="legend-label" text="Free"/>
+                                    </children>
+                                </HBox>
+                                <HBox styleClass="legend-chip" spacing="8.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-dot, dot-taken"/>
+                                        <Label styleClass="legend-label" text="In use"/>
+                                    </children>
+                                </HBox>
+                                <HBox styleClass="legend-chip" spacing="8.0" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Region styleClass="legend-dot, dot-closed"/>
+                                        <Label styleClass="legend-label" text="Closed"/>
+                                    </children>
+                                </HBox>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="priceNote" styleClass="legend-rate" text=""/>
+                            </children>
+                        </HBox>
+
+                        <VBox styleClass="panel, map-panel" VBox.vgrow="ALWAYS" maxHeight="Infinity" spacing="14.0">
+                            <children>
+                                <HBox styleClass="map-header" alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label styleClass="map-caption" text="BAY MAP"/>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label styleClass="map-meta" text="Select a free spot to reserve it"/>
+                                    </children>
+                                </HBox>
+                                <GridPane fx:id="floorMap" styleClass="floor-map" alignment="CENTER"
+                                          hgap="8.0" vgap="8.0" VBox.vgrow="ALWAYS" maxHeight="Infinity"/>
+                                <Label styleClass="lot-hint"
+                                       text="Availability reflects right now. Closed spots are out of service."/>
+                            </children>
+                        </VBox>
                     </children>
                 </VBox>
             </children>
-        </VBox>
+        </StackPane>
     </center>
 </BorderPane>

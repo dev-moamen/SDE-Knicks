@@ -5,33 +5,76 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" prefHeight="800.0" prefWidth="800.0"
+<BorderPane styleClass="screen" prefHeight="820.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="schoolProject.Knicks.Controllers.ScanPlateScreenController">
-   <top>
-      <HBox styleClass="header">
-         <children>
-            <Button fx:id="scanPlateBack" mnemonicParsing="false"
-                    onAction="#switchToAdminScreen" styleClass="btn, btn-back" text="Back"/>
-            <Label alignment="CENTER" maxWidth="Infinity" styleClass="title"
-                   text="Scan License Plate" HBox.hgrow="ALWAYS"/>
-            <Region styleClass="header-spacer"/>
-         </children>
-      </HBox>
-   </top>
-   <center>
-      <VBox styleClass="content">
-         <VBox styleClass="card">
+    <top>
+        <HBox styleClass="app-bar" alignment="CENTER_LEFT">
             <children>
-               <Label styleClass="eyebrow" text="PLATE SCANNING"/>
-               <Label styleClass="section-title" text="Upload a license plate image."/>
-               <Button fx:id="uploadFile" mnemonicParsing="false"
-                       onAction="#uploadLicensePlateFile" styleClass="btn, btn-primary" text="Upload Image"/>
+                <HBox styleClass="brand-lockup" alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label styleClass="brand-mark" text="P"/>
+                        <Label styleClass="brand-word" text="Parkify"/>
+                    </children>
+                </HBox>
+                <Region styleClass="app-bar-divider"/>
+                <Button fx:id="scanPlateBack"
+                        mnemonicParsing="false"
+                        onAction="#switchToAdminScreen"
+                        styleClass="btn-back"
+                        text="←  Back"/>
+                <Label styleClass="app-bar-context" text="STAFF CONSOLE"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="app-bar-meta" text="IMAGE UPLOAD"/>
             </children>
-         </VBox>
-      </VBox>
-   </center>
+        </HBox>
+    </top>
+    <center>
+        <StackPane styleClass="canvas">
+            <children>
+                <VBox styleClass="page, scan-page" maxWidth="1120.0" maxHeight="Infinity"
+                      alignment="TOP_CENTER">
+                    <children>
+                        <VBox styleClass="page-header" maxWidth="Infinity">
+                            <children>
+                                <Label styleClass="eyebrow" text="07 / PLATE SCANNING"/>
+                                <Label styleClass="page-title" text="Scan a license plate"/>
+                                <Label styleClass="page-subtitle" wrapText="true"
+                                       text="Select a clear image of a license plate to check the upload path."/>
+                            </children>
+                        </VBox>
+
+                        <VBox styleClass="panel, scan-panel" maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+                            <children>
+                                <VBox styleClass="drop-zone" alignment="CENTER" spacing="14.0" maxWidth="Infinity" maxHeight="Infinity" VBox.vgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="plate-mark" text="PLATE"/>
+                                        <Label styleClass="drop-title" text="Upload a license plate image"/>
+                                        <Label styleClass="drop-copy" wrapText="true" maxWidth="440.0"
+                                               text="Choose a PNG, JPG, JPEG, or BMP file from this computer."/>
+                                        <Button fx:id="uploadFile"
+                                                mnemonicParsing="false"
+                                                onAction="#uploadLicensePlateFile"
+                                                styleClass="btn, btn-primary"
+                                                text="Upload Image"/>
+                                    </children>
+                                </VBox>
+                                <VBox styleClass="scan-note" spacing="4.0">
+                                    <children>
+                                        <Label styleClass="scan-note-title" text="What happens next"/>
+                                        <Label styleClass="scan-note-copy" wrapText="true"
+                                               text="Parkify confirms the selected file. Automatic plate recognition is not connected yet."/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </VBox>
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </center>
 </BorderPane>
