@@ -5,12 +5,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Window;
 import schoolProject.Knicks.JavaFX;
+import schoolProject.Knicks.UiDialogs;
 import schoolProject.Knicks.Models.Car;
 import schoolProject.Knicks.Models.CarManager;
 import schoolProject.Knicks.Models.CarRepo;
@@ -42,7 +44,12 @@ public class MyCarsScreenController {
         colorEntry.setCellValueFactory(new PropertyValueFactory<>("color"));
         yearEntry.setCellValueFactory(new PropertyValueFactory<>("year"));
 
+        carsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         carsTable.setItems(cars);
+        Label empty = new Label("No vehicles yet. Add your first car using the form.");
+        empty.getStyleClass().add("empty-state");
+        empty.setWrapText(true);
+        carsTable.setPlaceholder(empty);
         loadCars();
     }
 
@@ -107,9 +114,7 @@ public class MyCarsScreenController {
     }
 
     private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        Window owner = carsTable.getScene() == null ? null : carsTable.getScene().getWindow();
+        UiDialogs.warning(owner, "Check your details", message);
     }
 }
