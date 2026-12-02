@@ -9,6 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
 import schoolProject.Knicks.JavaFX;
 import schoolProject.Knicks.Models.AdminManager;
 
@@ -19,9 +21,12 @@ public class AdminLoginScreenController {
     @FXML private Label errorLabel;
     @FXML private Label hintLabel;
     @FXML private Button signInButton;
+    @FXML private VBox asphaltPanel;
+    @FXML private ImageView brandLogo;
 
     @FXML
     public void initialize() {
+        brandLogo.fitWidthProperty().bind(asphaltPanel.widthProperty().subtract(96));
         hintLabel.setText("Demo account \u2014 " + AdminManager.DEFAULT_USERNAME
                 + " / " + AdminManager.DEFAULT_PASSWORD);
         usernameField.textProperty().addListener((observable, oldText, text) -> hideError());
@@ -51,13 +56,11 @@ public class AdminLoginScreenController {
     private void showError(String message) {
         errorLabel.setText(message);
         errorLabel.setVisible(true);
-        errorLabel.setManaged(true);
     }
 
     private void hideError() {
         if (errorLabel.isVisible()) {
             errorLabel.setVisible(false);
-            errorLabel.setManaged(false);
         }
     }
 

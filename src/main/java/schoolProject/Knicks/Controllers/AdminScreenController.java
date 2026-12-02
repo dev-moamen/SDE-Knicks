@@ -14,6 +14,7 @@ import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
@@ -79,8 +80,9 @@ public class AdminScreenController {
         colorEntry.setCellValueFactory(new PropertyValueFactory<>("color"));
         yearEntry.setCellValueFactory(new PropertyValueFactory<>("year"));
 
+        carsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         carsTable.setItems(cars);
-        carsTable.setPlaceholder(new Label("Select a customer to see their vehicles."));
+        carsTable.setPlaceholder(emptyState("Select a customer to see their vehicles."));
     }
 
     private void setupPaymentTable() {
@@ -90,8 +92,9 @@ public class AdminScreenController {
         expiryEntry.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
                 String.format("%02d/%02d", cell.getValue().getMonth(), cell.getValue().getYear() % 100)));
 
+        paymentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         paymentTable.setItems(payments);
-        paymentTable.setPlaceholder(new Label("Select a customer to see their payment methods."));
+        paymentTable.setPlaceholder(emptyState("Select a customer to see their payment methods."));
     }
 
     private void setupTransactionTable() {
@@ -112,16 +115,23 @@ public class AdminScreenController {
                 setText(empty || value == null ? null : TRANSACTION_TIME.format(value));
             }
         });
-        amountEntry.setCellFactory(column -> new TableCell<>() {
-            @Override
-            protected void updateItem(BigDecimal value, boolean empty) {
-                super.updateItem(value, empty);
-                setText(empty || value == null ? null : PriceFormat.euro(value));
-            }
+        amountEntry.setCellFactory(column -> {
+            TableCell<Transaction, BigDecimal> cell = new TableCell<>() {
+                @Override
+                protected void updateItem(BigDecimal value, boolean empty) {
+                    super.updateItem(value, empty);
+                    setText(empty || value == null ? null : PriceFormat.euro(value));
+                    setAlignment(Pos.CENTER_RIGHT);
+                }
+            };
+            cell.getStyleClass().add("numeric-cell");
+            return cell;
         });
+        amountEntry.getStyleClass().add("numeric-column");
 
+        transactionTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         transactionTable.setItems(transactions);
-        transactionTable.setPlaceholder(new Label("Select a customer to see their transactions."));
+        transactionTable.setPlaceholder(emptyState("Select a customer to see their transactions."));
     }
 
     private void setupCustomerPicker() {
@@ -241,6 +251,13 @@ public class AdminScreenController {
         String digits = Long.toString(number);
         String lastFour = digits.length() <= 4 ? digits : digits.substring(digits.length() - 4);
         return "\u2022\u2022\u2022\u2022 " + lastFour;
+    }
+
+    private Label emptyState(String text) {
+        Label label = new Label(text);
+        label.getStyleClass().add("empty-state");
+        label.setWrapText(true);
+        return label;
     }
 
     @FXML
