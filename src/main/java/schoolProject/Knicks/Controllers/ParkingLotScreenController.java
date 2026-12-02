@@ -18,7 +18,6 @@ import javafx.fxml.FXML;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -33,10 +32,12 @@ import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 import schoolProject.Knicks.JavaFX;
+import schoolProject.Knicks.UiDialogs;
 import schoolProject.Knicks.Models.PriceFormat;
 import schoolProject.Knicks.Models.Car;
 import schoolProject.Knicks.Models.CarRepo;
@@ -81,11 +82,23 @@ public class ParkingLotScreenController {
         for (ParkingFloor floor : floors) {
             ToggleButton tab = new ToggleButton();
             tab.getStyleClass().add("floor-tab");
+            tab.getStyleClass().add(levelStyle(floor));
             tab.setToggleGroup(floorGroup);
+            tab.setMaxWidth(Double.MAX_VALUE);
+            HBox.setHgrow(tab, Priority.ALWAYS);
             tab.setOnAction(event -> selectFloor(floor));
             floorTabs.getChildren().add(tab);
             floorButtons.put(floor.getId(), tab);
         }
+    }
+
+    private String levelStyle(ParkingFloor floor) {
+        return switch (floor.getLevel()) {
+            case -1 -> "level-basement";
+            case 0 -> "level-ground";
+            case 1 -> "level-one";
+            default -> "level-rooftop";
+        };
     }
 
     private void selectFloor(ParkingFloor floor) {
@@ -159,12 +172,14 @@ public class ParkingLotScreenController {
 
         for (int column = 0; column < 5; column++) {
             ColumnConstraints constraints = new ColumnConstraints();
-            constraints.setPrefWidth(column == 2 ? 64 : 142);
+            constraints.setPercentWidth(column == 2 ? 12 : 21);
+            constraints.setHgrow(Priority.ALWAYS);
             floorMap.getColumnConstraints().add(constraints);
         }
         for (int row = 0; row < rows; row++) {
             RowConstraints constraints = new RowConstraints();
-            constraints.setPrefHeight(70);
+            constraints.setMinHeight(72);
+            constraints.setVgrow(Priority.ALWAYS);
             floorMap.getRowConstraints().add(constraints);
         }
 
@@ -193,15 +208,24 @@ public class ParkingLotScreenController {
         Label code = new Label(spot.getCode());
         code.getStyleClass().add("spot-code");
 
-        Label detail = new Label(spot.getType().getLabel() + "  \u00b7  "
+        Label detail = new Label(spot.getType().getLabel() + " \u00b7 "
                 + PriceFormat.euro(spot.getHourlyRate()) + "/h");
         detail.getStyleClass().add("spot-type");
 
         Label status = new Label(closed ? "CLOSED" : inUse ? "IN USE" : "FREE");
         status.getStyleClass().add("spot-status");
+        status.getStyleClass().add(closed ? "status-closed" : inUse ? "status-taken" : "status-free");
+        status.setMinWidth(Region.USE_PREF_SIZE);
 
-        VBox content = new VBox(3, code, detail, status);
+        Region metaSpacer = new Region();
+        HBox.setHgrow(metaSpacer, Priority.ALWAYS);
+        HBox meta = new HBox(4, detail, metaSpacer, status);
+        meta.setAlignment(Pos.CENTER_LEFT);
+        meta.setFillHeight(true);
+
+        VBox content = new VBox(2, code, meta);
         content.setAlignment(Pos.CENTER_LEFT);
+        content.setFillWidth(true);
 
         Button tile = new Button();
         tile.setGraphic(content);
@@ -256,10 +280,9 @@ public class ParkingLotScreenController {
         if (floorMap.getScene() != null) {
             dialog.initOwner(floorMap.getScene().getWindow());
         }
-        dialog.getDialogPane().getStylesheets().add(
-                JavaFX.class.getResource("/javafxml/app.css").toExternalForm());
+        UiDialogs.style(dialog.getDialogPane());
         dialog.getDialogPane().getStyleClass().add("booking-dialog");
-        dialog.getDialogPane().setPrefWidth(440);
+        dialog.getDialogPane().setPrefWidth(480);
 
         ButtonType reserveType = new ButtonType("Reserve", ButtonBar.ButtonData.OK_DONE);
         dialog.getDialogPane().getButtonTypes().addAll(reserveType, ButtonType.CANCEL);
@@ -305,7 +328,9 @@ public class ParkingLotScreenController {
 
         Label spotValue = new Label(spot.getCode() + " \u00b7 " + spot.getFloor().getName()
                 + " \u00b7 " + spot.getType().getLabel());
+        spotValue.getStyleClass().add("booking-value");
         Label rateValue = new Label(PriceFormat.euro(spot.getHourlyRate()) + " / hour");
+        rateValue.getStyleClass().add("booking-value");
         Label total = new Label();
         total.getStyleClass().add("total");
         Runnable updateTotal = () -> {
@@ -321,6 +346,7 @@ public class ParkingLotScreenController {
                 (observable, oldValue, newValue) -> updateTotal.run());
 
         GridPane form = new GridPane();
+        form.getStyleClass().add("booking-form");
         form.setHgap(14);
         form.setVgap(10);
         form.setPadding(new Insets(4, 0, 4, 0));
@@ -339,7 +365,7 @@ public class ParkingLotScreenController {
         addFormRow(form, 6, "Total", total);
 
         Label hint = new Label("Charged per started hour. The spot must stay free for the whole window.");
-        hint.getStyleClass().add("subtitle");
+        hint.getStyleClass().add("dialog-hint");
         hint.setWrapText(true);
 
         dialog.getDialogPane().setContent(new VBox(10, form, hint));
@@ -418,9 +444,13 @@ public class ParkingLotScreenController {
     private void addFormRow(GridPane form, int row, String text, Node control) {
         Label label = new Label(text);
         label.getStyleClass().add("field-label");
+        label.setLabelFor(control);
         form.add(label, 0, row);
         form.add(control, 1, row);
         GridPane.setHgrow(control, Priority.ALWAYS);
+        if (control instanceof Region region) {
+            region.setMaxWidth(Double.MAX_VALUE);
+        }
     }
 
     private HBox durationRow(Spinner<Integer> hours) {
@@ -432,11 +462,8 @@ public class ParkingLotScreenController {
     }
 
     private void showInfo(String header, String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Parking");
-        alert.setHeaderText(header);
-        alert.setContentText(message);
-        alert.showAndWait();
+        UiDialogs.info(floorMap.getScene() == null ? null : floorMap.getScene().getWindow(),
+                header, message);
     }
 
     @FXML

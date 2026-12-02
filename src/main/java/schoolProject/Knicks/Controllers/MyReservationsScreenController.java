@@ -11,6 +11,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
@@ -53,9 +54,14 @@ public class MyReservationsScreenController {
         arrivalTimeEntry.setCellFactory(column -> dateCell());
         departureTimeEntry.setCellFactory(column -> dateCell());
         costEntry.setCellFactory(column -> costCell());
+        costEntry.getStyleClass().add("numeric-column");
 
+        reservationsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         reservationsTable.setItems(reservations);
-        reservationsTable.setPlaceholder(new Label("No reservations yet."));
+        Label empty = new Label("No reservations yet. Find a free spot from the home screen.");
+        empty.getStyleClass().add("empty-state");
+        empty.setWrapText(true);
+        reservationsTable.setPlaceholder(empty);
         loadReservations();
     }
 
@@ -79,13 +85,16 @@ public class MyReservationsScreenController {
     }
 
     private TableCell<Reservation, BigDecimal> costCell() {
-        return new TableCell<>() {
+        TableCell<Reservation, BigDecimal> cell = new TableCell<>() {
             @Override
             protected void updateItem(BigDecimal value, boolean empty) {
                 super.updateItem(value, empty);
                 setText(empty || value == null ? null : PriceFormat.euro(value));
+                setAlignment(Pos.CENTER_RIGHT);
             }
         };
+        cell.getStyleClass().add("numeric-cell");
+        return cell;
     }
 
     @FXML
