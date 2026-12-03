@@ -87,29 +87,12 @@
 
 .brand-lockup {
     -fx-alignment: center-left;
+    -fx-max-height: 39.5px;
 }
 
-.brand-mark {
-    -fx-min-width: 30px;
-    -fx-min-height: 30px;
-    -fx-pref-width: 30px;
-    -fx-pref-height: 30px;
-    -fx-alignment: center;
-    -fx-padding: 0;
-    -fx-background-color: -blue;
-    -fx-background-radius: 2px;
-    -fx-border-color: -blue-line;
-    -fx-border-width: 1px;
-    -fx-border-radius: 2px;
-    -fx-text-fill: -on-dark;
-    -fx-font-family: "Noto Sans Condensed Black";
-    -fx-font-size: 20px;
-}
-
-.brand-word {
-    -fx-text-fill: -on-dark;
-    -fx-font-family: "Noto Sans Condensed Black";
-    -fx-font-size: 21px;
+.brand-hero {
+    -fx-alignment: bottom-left;
+    -fx-spacing: 0px;
 }
 
 .app-bar-divider {
