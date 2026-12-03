@@ -603,6 +603,12 @@
     -fx-border-width: 2px;
 }
 
+/* The editor inside an editable combo box already carries its own padding.
+   Without this, .field:focused adds a second 8px and clips the text away. */
+.combo-box.field:focused {
+    -fx-padding: 0;
+}
+
 .combo-box:disabled {
     -fx-opacity: 0.45;
 }
