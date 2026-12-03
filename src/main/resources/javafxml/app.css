@@ -883,6 +883,10 @@
     -fx-pref-width: 480px;
 }
 
+.reservations-dialog {
+    -fx-pref-width: 640px;
+}
+
 .booking-form {
     -fx-hgap: 14px;
     -fx-vgap: 10px;

@@ -12,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -25,8 +27,12 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Tooltip;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -34,6 +40,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
 import javafx.util.StringConverter;
 import schoolProject.Knicks.JavaFX;
 import schoolProject.Knicks.UiDialogs;
@@ -283,8 +290,11 @@ public class ParkingLotScreenController {
         dialog.getDialogPane().getStyleClass().add("booking-dialog");
         dialog.getDialogPane().setPrefWidth(480);
 
+        ButtonType reservationsType = new ButtonType("Reservations",
+                ButtonBar.ButtonData.LEFT);
         ButtonType reserveType = new ButtonType("Reserve", ButtonBar.ButtonData.OK_DONE);
-        dialog.getDialogPane().getButtonTypes().addAll(reserveType, ButtonType.CANCEL);
+        dialog.getDialogPane().getButtonTypes()
+                .addAll(reservationsType, reserveType, ButtonType.CANCEL);
 
         ComboBox<Car> carPicker = new ComboBox<>(FXCollections.observableArrayList(cars));
         carPicker.getSelectionModel().selectFirst();
@@ -414,6 +424,16 @@ public class ParkingLotScreenController {
             }
         });
 
+        Button reservationsButton = (Button) dialog.getDialogPane().lookupButton(reservationsType);
+        reservationsButton.setTooltip(new Tooltip(
+                "Current and upcoming reservations for this spot"));
+        reservationsButton.addEventFilter(ActionEvent.ACTION, event -> {
+            event.consume();
+            Window owner = dialog.getDialogPane().getScene() == null ? null
+                    : dialog.getDialogPane().getScene().getWindow();
+            showSpotReservations(spot, owner);
+        });
+
         dialog.showAndWait();
         refreshAvailability();
         renderFloor();
@@ -426,6 +446,73 @@ public class ParkingLotScreenController {
                             + TIME.format(reservation.getDepartureTime())
                             + "\nEstimated total: " + PriceFormat.euro(reservation.getCost()));
         }
+    }
+
+    private void showSpotReservations(ParkingSpot spot, Window owner) {
+        createSpotReservationsDialog(spot, owner).showAndWait();
+    }
+
+    private Dialog<Void> createSpotReservationsDialog(ParkingSpot spot, Window owner) {
+        LocalDateTime now = LocalDateTime.now();
+        List<Reservation> reservations = JavaFX.getBean(ReservationRepo.class)
+                .findCurrentForSpot(spot.getId(), now);
+
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.setTitle("Spot reservations");
+        dialog.setHeaderText("Spot " + spot.getCode() + " \u00b7 " + spot.getFloor().getName());
+        if (owner != null) {
+            dialog.initOwner(owner);
+        }
+        UiDialogs.style(dialog.getDialogPane());
+        dialog.getDialogPane().getStyleClass().add("reservations-dialog");
+        dialog.getDialogPane().getButtonTypes().add(ButtonType.CLOSE);
+
+        TableColumn<Reservation, LocalDateTime> arrival = new TableColumn<>("ARRIVAL");
+        arrival.setCellValueFactory(cell ->
+                new ReadOnlyObjectWrapper<>(cell.getValue().getArrivalTime()));
+        arrival.setCellFactory(column -> dateTimeCell());
+
+        TableColumn<Reservation, LocalDateTime> departure = new TableColumn<>("DEPARTURE");
+        departure.setCellValueFactory(cell ->
+                new ReadOnlyObjectWrapper<>(cell.getValue().getDepartureTime()));
+        departure.setCellFactory(column -> dateTimeCell());
+
+        TableColumn<Reservation, String> status = new TableColumn<>("STATUS");
+        status.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
+                cell.getValue().getArrivalTime().isAfter(now) ? "Upcoming" : "In use"));
+        status.setPrefWidth(120);
+
+        TableView<Reservation> table = new TableView<>();
+        table.getStyleClass().add("data-table");
+        table.getColumns().addAll(arrival, departure, status);
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setFixedCellSize(46);
+        table.setPrefHeight(300);
+        table.setItems(FXCollections.observableArrayList(reservations));
+
+        Label empty = new Label("No current or upcoming reservations for this spot.");
+        empty.getStyleClass().add("empty-state");
+        empty.setWrapText(true);
+        table.setPlaceholder(empty);
+
+        Label caption = new Label(
+                "Current and upcoming bookings for this spot. Times are local.");
+        caption.getStyleClass().add("dialog-hint");
+        caption.setWrapText(true);
+
+        dialog.getDialogPane().setContent(new VBox(10, caption, table));
+        return dialog;
+    }
+
+    private TableCell<Reservation, LocalDateTime> dateTimeCell() {
+        return new TableCell<>() {
+            @Override
+            protected void updateItem(LocalDateTime value, boolean empty) {
+                super.updateItem(value, empty);
+                setText(empty || value == null ? null
+                        : DATE.format(value) + ", " + TIME.format(value));
+            }
+        };
     }
 
     private BigDecimal estimateTotal(ParkingSpot spot, LocalDate startDate, String startTime,
