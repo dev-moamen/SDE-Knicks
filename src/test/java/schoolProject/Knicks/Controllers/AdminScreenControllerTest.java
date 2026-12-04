@@ -30,6 +30,7 @@ import schoolProject.Knicks.Models.Customer;
 import schoolProject.Knicks.Models.Payment;
 import schoolProject.Knicks.Models.Reservation;
 import schoolProject.Knicks.Models.Transaction;
+import schoolProject.Knicks.PlateScanSession;
 import schoolProject.Knicks.support.AbstractParkifyTest;
 import schoolProject.Knicks.support.FxTestSupport;
 import schoolProject.Knicks.support.JavaFxTestSupport;
@@ -78,6 +79,53 @@ class AdminScreenControllerTest extends AbstractParkifyTest {
             assertEquals(0, carsTable().getItems().size());
             assertEquals(0, paymentsTable().getItems().size());
             assertEquals(0, transactionsTable().getItems().size());
+        });
+    }
+
+    @Test
+    void appliesAScannedCarToTheMatchingCustomer() {
+        Car scanned = carRepo.findAll().get(0);
+        PlateScanSession.remember(scanned);
+        loaded = FxTestSupport.load("AdminScreen");
+        FxTestSupport.flush();
+
+        JavaFxTestSupport.run(() -> {
+            assertNotNull(picker().getValue());
+            assertEquals(scanned.getCustomer().getId(), picker().getValue().getId());
+            assertNotNull(carsTable().getSelectionModel().getSelectedItem());
+            assertEquals(scanned.getLicensePlate(),
+                    carsTable().getSelectionModel().getSelectedItem().getLicensePlate());
+            assertTrue(summary().getText().startsWith("Scanned plate " + scanned.getLicensePlate()));
+        });
+    }
+
+    @Test
+    void ignoresAScannedCarWithoutAnOwner() {
+        PlateScanSession.remember(Car.builder().licensePlate("ORPHAN1").build());
+        loaded = FxTestSupport.load("AdminScreen");
+        FxTestSupport.flush();
+
+        JavaFxTestSupport.run(() -> {
+            assertNull(picker().getValue());
+            assertEquals("No customer selected", summary().getText());
+        });
+    }
+
+    @Test
+    void appliesAScanForACustomerOutsideTheLoadedPicker() {
+        Customer outsider = Customer.builder().id(999).name("Outsider").build();
+        PlateScanSession.remember(Car.builder()
+                .licensePlate("OUT123")
+                .customer(outsider)
+                .build());
+        loaded = FxTestSupport.load("AdminScreen");
+        FxTestSupport.flush();
+
+        JavaFxTestSupport.run(() -> {
+            assertNotNull(picker().getValue());
+            assertEquals(999, picker().getValue().getId());
+            assertNull(carsTable().getSelectionModel().getSelectedItem());
+            assertTrue(summary().getText().contains("Scanned plate OUT123"));
         });
     }
 

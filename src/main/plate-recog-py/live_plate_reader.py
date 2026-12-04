@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """Recognize license plates from a live camera feed with fast-alpr + OpenCV.
 
-This is a standalone prototype and is intentionally not connected to the
-JavaFX application yet. It opens a webcam (or a video file), runs plate
-detection + OCR on every frame, annotates the feed, and reports stable
-reads on the console.
+This is the live scanner used by the JavaFX "Scan plate" screen. It opens a
+webcam (or a video file), runs plate detection + OCR on every frame, annotates
+the feed, and reports stable reads on the console. The screen launches it with
+``--json --once``, so progress stays on stderr and the first confirmed plate is
+printed to stdout as one JSON object before the process exits.
 
 A local virtual environment is created automatically next to this script
-(``src/main/python/.venv``) on first run, and every later run re-uses it.
-No manual activation or per-machine paths are needed. Copying the script
+(``src/main/plate-recog-py/.venv``) on first run, and every later run re-uses
+it. No manual activation or per-machine paths are needed. Copying the script
 to another machine just triggers a fresh environment there; the venv is
 ignored by git and does not need to be portable.
 
 Usage:
-    python src/main/python/live_plate_reader.py                # camera 0
-    python src/main/python/live_plate_reader.py --camera 1     # other camera
-    python src/main/python/live_plate_reader.py --headless     # console only
-    python src/main/python/live_plate_reader.py --camera clip.mp4 --snapshot-dir out
+    python src/main/plate-recog-py/live_plate_reader.py                # camera 0
+    python src/main/plate-recog-py/live_plate_reader.py --camera 1     # other camera
+    python src/main/plate-recog-py/live_plate_reader.py --headless     # console only
+    python src/main/plate-recog-py/live_plate_reader.py --camera clip.mp4 --snapshot-dir out
+
+For integrations, ``--json --once`` prints one JSON object per confirmed
+plate on stdout and exits after the first read:
+    python src/main/plate-recog-py/live_plate_reader.py --json --once
 
 Environment overrides:
     LPR_BASE_PYTHON      Python 3.10+ interpreter used to build the venv
@@ -33,6 +38,7 @@ Keys (window must be focused):
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -172,7 +178,7 @@ def _has_preview_support(env_python: Path) -> bool:
 
 
 def _run_checked(command: list[str], action: str) -> None:
-    if subprocess.run(command).returncode != 0:
+    if subprocess.run(command, stdout=sys.stderr).returncode != 0:
         raise RuntimeError(f"could not {action}")
 
 
@@ -182,7 +188,7 @@ def _install_dependencies(env_python: Path) -> None:
     else:
         package_args = list(FALLBACK_PACKAGES)
 
-    print("Upgrading pip...", flush=True)
+    print("Upgrading pip...", file=sys.stderr, flush=True)
     _run_checked(
         [str(env_python), "-m", "pip", "install", "--upgrade", "pip"],
         "upgrade pip",
@@ -190,6 +196,7 @@ def _install_dependencies(env_python: Path) -> None:
 
     print(
         "Installing fast-alpr + OpenCV (this can take a few minutes)...",
+        file=sys.stderr,
         flush=True,
     )
     _run_checked(
@@ -200,7 +207,7 @@ def _install_dependencies(env_python: Path) -> None:
     # fast-alpr depends on opencv-python-headless; make sure the GUI build
     # wins so cv2.imshow() works for the live preview.
     if not _has_preview_support(env_python):
-        print("Adding OpenCV preview support...", flush=True)
+        print("Adding OpenCV preview support...", file=sys.stderr, flush=True)
         _run_checked(
             [
                 str(env_python),
@@ -217,7 +224,11 @@ def _install_dependencies(env_python: Path) -> None:
 
 def _bootstrap_environment(env_python: Path) -> None:
     if LOCAL_ENV_DIR.exists():
-        print(f"Removing unusable environment at {LOCAL_ENV_DIR}...", flush=True)
+        print(
+            f"Removing unusable environment at {LOCAL_ENV_DIR}...",
+            file=sys.stderr,
+            flush=True,
+        )
         shutil.rmtree(LOCAL_ENV_DIR, ignore_errors=True)
     if LOCAL_ENV_DIR.exists():
         raise SystemExit(
@@ -234,7 +245,7 @@ def _bootstrap_environment(env_python: Path) -> None:
     failures: list[str] = []
     for command, version in candidates:
         label = f"Python {version[0]}.{version[1]}"
-        print(f"Creating local environment with {label}...", flush=True)
+        print(f"Creating local environment with {label}...", file=sys.stderr, flush=True)
         try:
             _run_checked(
                 [*command, "-m", "venv", str(LOCAL_ENV_DIR)],
@@ -242,7 +253,11 @@ def _bootstrap_environment(env_python: Path) -> None:
             )
             _install_dependencies(env_python)
             if _environment_ready(env_python):
-                print(f"Local environment ready at {LOCAL_ENV_DIR}.", flush=True)
+                print(
+                    f"Local environment ready at {LOCAL_ENV_DIR}.",
+                    file=sys.stderr,
+                    flush=True,
+                )
                 return
             failures.append(f"{label}: dependencies could not be imported")
         except (OSError, RuntimeError) as exc:
@@ -282,7 +297,7 @@ def ensure_local_environment() -> None:
     if _running_from_env(env_python):
         if _environment_ready(env_python):
             return
-        print("Local environment is incomplete; repairing...", flush=True)
+        print("Local environment is incomplete; repairing...", file=sys.stderr, flush=True)
         try:
             _install_dependencies(env_python)
         except (OSError, RuntimeError) as exc:
@@ -303,6 +318,7 @@ def ensure_local_environment() -> None:
     print(
         "No usable local Python environment found. Setting one up in "
         f"{LOCAL_ENV_DIR} (one-time setup)...",
+        file=sys.stderr,
         flush=True,
     )
     _bootstrap_environment(env_python)
@@ -402,6 +418,16 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--headless",
         action="store_true",
         help="Do not open a preview window (useful on servers / CI)",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="Print confirmed reads as JSON lines on stdout",
+    )
+    parser.add_argument(
+        "--once",
+        action="store_true",
+        help="Exit after the first confirmed plate (useful for integrations)",
     )
     parser.add_argument(
         "--snapshot-dir",
@@ -578,7 +604,11 @@ def main(argv: list[str] | None = None) -> int:
     source: int | str = int(args.camera) if args.camera.isdigit() else args.camera
     is_video_file = isinstance(source, str) and Path(source).is_file()
 
-    print("Loading fast-alpr models (the first run downloads them)...", flush=True)
+    print(
+        "Loading fast-alpr models (the first run downloads them)...",
+        file=sys.stderr,
+        flush=True,
+    )
     try:
         alpr = ALPR(
             detector_model=args.detector_model,
@@ -602,11 +632,19 @@ def main(argv: list[str] | None = None) -> int:
 
     width = int(capture.get(cv2.CAP_PROP_FRAME_WIDTH))
     height = int(capture.get(cv2.CAP_PROP_FRAME_HEIGHT))
-    print(f"Reading from {args.camera!r} at {width}x{height}.", flush=True)
+    print(
+        f"Reading from {args.camera!r} at {width}x{height}.",
+        file=sys.stderr,
+        flush=True,
+    )
     if args.headless:
-        print("Headless mode - press Ctrl+C to stop.", flush=True)
+        print("Headless mode - press Ctrl+C to stop.", file=sys.stderr, flush=True)
     else:
-        print("Preview open - press q or Esc in the window to stop.", flush=True)
+        print(
+            "Preview open - press q or Esc in the window to stop.",
+            file=sys.stderr,
+            flush=True,
+        )
 
     stabilizer = PlateStabilizer(
         confirm_hits=args.confirm_hits,
@@ -619,6 +657,7 @@ def main(argv: list[str] | None = None) -> int:
     last_frame_time = time.perf_counter()
     consecutive_failures = 0
     frame_count = 0
+    stop_after_read = False
 
     try:
         while True:
@@ -662,14 +701,34 @@ def main(argv: list[str] | None = None) -> int:
 
                 reported.add(read.key)
                 stamp = datetime.now()
-                print(
-                    f"{stamp:%Y-%m-%d %H:%M:%S}  {read.text:<10} "
-                    f"{read.confidence:6.1%}  box={read.box}",
-                    flush=True,
-                )
+                if args.json:
+                    print(
+                        json.dumps(
+                            {
+                                "plate": read.key,
+                                "text": read.text,
+                                "confidence": round(read.confidence, 4),
+                                "box": list(read.box),
+                                "timestamp": stamp.isoformat(timespec="seconds"),
+                            }
+                        ),
+                        flush=True,
+                    )
+                else:
+                    print(
+                        f"{stamp:%Y-%m-%d %H:%M:%S}  {read.text:<10} "
+                        f"{read.confidence:6.1%}  box={read.box}",
+                        flush=True,
+                    )
                 if args.snapshot_dir is not None:
                     saved = save_snapshot(args.snapshot_dir, frame, read.key, stamp)
-                    print(f"  snapshot: {saved}", flush=True)
+                    print(f"  snapshot: {saved}", file=sys.stderr, flush=True)
+                if args.once:
+                    stop_after_read = True
+                    break
+
+            if stop_after_read:
+                break
 
             if show_window:
                 try:
@@ -684,7 +743,7 @@ def main(argv: list[str] | None = None) -> int:
                             "manual",
                             datetime.now(),
                         )
-                        print(f"Saved {saved}", flush=True)
+                        print(f"Saved {saved}", file=sys.stderr, flush=True)
                     if cv2.getWindowProperty(WINDOW_NAME, cv2.WND_PROP_VISIBLE) < 1:
                         break
                 except cv2.error as exc:
@@ -698,7 +757,7 @@ def main(argv: list[str] | None = None) -> int:
                     except cv2.error:
                         pass
     except KeyboardInterrupt:
-        print()
+        print(file=sys.stderr)
     finally:
         capture.release()
         if show_window:
@@ -707,6 +766,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Stopped after {frame_count} frame(s); "
         f"reported {len(reported)} unique plate(s).",
+        file=sys.stderr,
         flush=True,
     )
     return 0

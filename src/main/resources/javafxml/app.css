@@ -1840,6 +1840,37 @@
     -fx-line-spacing: 1px;
 }
 
+.scan-progress {
+    -fx-progress-color: -blue;
+}
+
+.scan-result {
+    -fx-background-color: -surface;
+    -fx-border-color: -line-strong;
+    -fx-border-width: 1px;
+    -fx-border-radius: 2px;
+    -fx-background-radius: 2px;
+    -fx-padding: 16px 18px;
+}
+
+.scan-result-plate {
+    -fx-text-fill: -blue;
+    -fx-font-family: "JetBrains Mono";
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.scan-result-owner {
+    -fx-text-fill: -ink;
+    -fx-font-family: "Noto Sans Condensed Black";
+    -fx-font-size: 20px;
+}
+
+.scan-result-caption {
+    -fx-text-fill: -muted;
+    -fx-font-size: 12px;
+}
+
 /* ---------- Motion-safe state reset ---------- */
 
 .toggle-button:disabled,

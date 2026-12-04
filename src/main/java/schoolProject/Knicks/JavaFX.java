@@ -39,6 +39,7 @@ public class JavaFX extends Application{
 
     @Override
     public void stop() {
+        PlateScanner.shutdown();
         if (springContext != null) {
             springContext.close();
         }

@@ -33,6 +33,8 @@ import schoolProject.Knicks.Models.PaymentRepo;
 import schoolProject.Knicks.Models.PriceFormat;
 import schoolProject.Knicks.Models.Transaction;
 import schoolProject.Knicks.Models.TransactionRepo;
+import schoolProject.Knicks.PlateScanSession;
+import schoolProject.Knicks.PlateScanner;
 
 public class AdminScreenController {
 
@@ -71,6 +73,38 @@ public class AdminScreenController {
         setupPaymentTable();
         setupTransactionTable();
         setupCustomerPicker();
+        Platform.runLater(this::applyPendingScan);
+    }
+
+    private void applyPendingScan() {
+        Car scanned = PlateScanSession.consume();
+        if (scanned == null) {
+            return;
+        }
+
+        Customer owner = scanned.getCustomer();
+        if (owner == null) {
+            return;
+        }
+
+        Customer listed = allCustomers.stream()
+                .filter(candidate -> candidate.getId() == owner.getId())
+                .findFirst()
+                .orElse(owner);
+        customerPicker.setValue(listed);
+
+        String scannedKey = PlateScanner.normalizePlate(scanned.getLicensePlate());
+        Car row = cars.stream()
+                .filter(car -> scannedKey.equals(PlateScanner.normalizePlate(car.getLicensePlate())))
+                .findFirst()
+                .orElse(null);
+        if (row != null) {
+            carsTable.getSelectionModel().select(row);
+            carsTable.scrollTo(row);
+        }
+
+        customerSummary.setText("Scanned plate " + scanned.getLicensePlate()
+                + "  \u00b7  " + customerSummary.getText());
     }
 
     private void setupCarsTable() {

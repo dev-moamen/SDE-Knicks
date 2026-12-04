@@ -130,6 +130,10 @@
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<argLine>@{argLine} --add-opens javafx.graphics/javafx.scene=ALL-UNNAMED</argLine>
+					<systemPropertyVariables>
+						<!-- Tests must never open a camera or start the Python scanner. -->
+						<plate.recog.autostart>false</plate.recog.autostart>
+					</systemPropertyVariables>
 				</configuration>
 			</plugin>
 			<plugin>
