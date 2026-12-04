@@ -1,0 +1,5 @@
+# Dependencies for live_plate_reader.py.
+# The script installs these into a local .venv on first run, so no manual
+# activation or per-machine paths are needed.
+fast-alpr[onnx]>=0.4,<1
+opencv-python>=4.9
