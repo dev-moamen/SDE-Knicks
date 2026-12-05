@@ -14,6 +14,7 @@ import schoolProject.Knicks.JavaFX;
 import schoolProject.Knicks.SpringInit;
 import schoolProject.Knicks.Models.AdminRepo;
 import schoolProject.Knicks.Models.CarRepo;
+import schoolProject.Knicks.Models.CustomerAccountRepo;
 import schoolProject.Knicks.Models.CustomerRepo;
 import schoolProject.Knicks.Models.ParkingFloorRepo;
 import schoolProject.Knicks.Models.ParkingSpotRepo;
@@ -32,6 +33,7 @@ public abstract class AbstractParkifyTest {
 
     @Autowired protected AdminRepo adminRepo;
     @Autowired protected CustomerRepo customerRepo;
+    @Autowired protected CustomerAccountRepo customerAccountRepo;
     @Autowired protected CarRepo carRepo;
     @Autowired protected PaymentRepo paymentRepo;
     @Autowired protected ParkingFloorRepo floorRepo;
@@ -53,6 +55,7 @@ public abstract class AbstractParkifyTest {
         reservationRepo.deleteAllInBatch();
         carRepo.deleteAllInBatch();
         paymentRepo.deleteAllInBatch();
+        customerAccountRepo.deleteAllInBatch();
         customerRepo.deleteAllInBatch();
         spotRepo.deleteAllInBatch();
         floorRepo.deleteAllInBatch();
@@ -61,8 +64,9 @@ public abstract class AbstractParkifyTest {
         JavaFxTestSupport.setSpringContext(applicationContext);
     }
 
-    /** Seeds the same demo data the desktop app creates on first launch. */
+    /** Seeds the same demo data the desktop app creates on first launch and signs the demo customer in. */
     protected void seedApplicationData() throws Exception {
         springInit.run();
+        h2db.getCurrentUser().setCustomer(customerRepo.findAll().stream().findFirst().orElseThrow());
     }
 }

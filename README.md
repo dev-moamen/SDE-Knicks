@@ -1,6 +1,6 @@
 # Knicks Spring Boot Application
 
-A small Spring Boot application for managing customers, cars, and payments with Spring Data JPA and an in-memory H2 database.
+A native JavaFX parking companion backed by Spring Boot, Spring Data JPA, and a local H2 file database.
 
 ## Requirements
 
@@ -11,12 +11,19 @@ A small Spring Boot application for managing customers, cars, and payments with 
 ## Run the application
 
 ```bash
-mvn spring-boot:run
+mvn javafx:run
 ```
 
-The application starts on port 8085:
+Parkify opens as a native JavaFX desktop window.
 
-http://localhost:8085
+## Demo accounts
+
+| App | Login | Password |
+| --- | --- | --- |
+| Customer (driver) | `lajos@parkify.local` | `parkify123` |
+| Admin / staff | `admin` | `admin123` |
+
+Both passwords are stored as BCrypt hashes. The driver app opens the customer sign-in screen from the introduction screen, and **My Profile** has a **Sign out** button.
 
 ## Database console
 
@@ -26,11 +33,11 @@ http://localhost:8085/h2-console
 
 Use these connection settings:
 
-- JDBC URL: `jdbc:h2:mem:parkifydb`
+- JDBC URL: `jdbc:h2:file:./data/parkifydb`
 - User: `sa`
 - Password: leave blank
 
-The database is in memory, so its data is deleted when the application stops.
+The database is stored under `./data` and keeps its data between launches.
 
 ## Test
 
@@ -64,4 +71,4 @@ The camera defaults to `0`. Optional overrides:
 
 For example, `PLATE_RECOG_CAMERA=/path/to/clip.mp4 mvn javafx:run` scans a video instead of a webcam. Tests set `plate.recog.autostart=false` so they never open the camera.
 
-The application uses Spring Boot, Spring Data JPA, Hibernate, H2, Lombok, and Maven.
+The application uses Spring Boot, Spring Data JPA, Hibernate, H2, Lombok, Spring Security Crypto (BCrypt), and Maven.

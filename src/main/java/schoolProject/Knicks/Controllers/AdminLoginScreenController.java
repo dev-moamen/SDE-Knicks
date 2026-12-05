@@ -35,9 +35,9 @@ public class AdminLoginScreenController {
         String password = passwordField.getText() == null ? "" : passwordField.getText();
 
         if (!JavaFX.getBean(AdminManager.class).authenticate(username, password)) {
-            showError("Wrong username or password.");
             passwordField.clear();
             passwordField.requestFocus();
+            showError("Wrong username or password.");
             return;
         }
 

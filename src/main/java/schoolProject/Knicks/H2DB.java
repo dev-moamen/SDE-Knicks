@@ -11,6 +11,7 @@ import schoolProject.Knicks.Models.*;
 @RequiredArgsConstructor // Autowires final objects
 public class H2DB {
     private final CustomerManager customerManager;
+    private final CustomerAuthManager customerAuthManager;
     private final CarManager carManager;
     private final PaymentManager paymentManager;
     private final ReservationManager reservationManager;

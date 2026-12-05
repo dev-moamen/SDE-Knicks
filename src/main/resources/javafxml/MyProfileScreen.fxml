@@ -110,6 +110,16 @@
                             </children>
                         </VBox>
 
+                        <HBox alignment="CENTER_RIGHT">
+                            <children>
+                                <Button fx:id="signOutButton"
+                                        mnemonicParsing="false"
+                                        onAction="#signOut"
+                                        styleClass="btn, btn-secondary"
+                                        text="Sign out"/>
+                            </children>
+                        </HBox>
+
                         <Label styleClass="page-footnote"
                                text="Your vehicle and payment details stay attached to this account."/>
                     </children>

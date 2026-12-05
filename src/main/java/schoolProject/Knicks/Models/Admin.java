@@ -7,6 +7,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 /** Minimal admin account for the school-project login screen. */
 @Data
@@ -22,5 +23,6 @@ public class Admin {
 
     String username;
 
+    @ToString.Exclude
     String password;
 }

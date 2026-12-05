@@ -1,5 +1,6 @@
 package schoolProject.Knicks.Controllers;
 
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import javafx.event.ActionEvent;
@@ -38,6 +39,17 @@ class NavigationControllersTest extends AbstractParkifyTest {
     }
 
     @Test
+    void introductionSendsSignedOutVisitorsToTheCustomerLogin() throws Exception {
+        h2db.getCurrentUser().setCustomer(null);
+        FxTestSupport.Loaded<IntroductionScreenController> loaded =
+                FxTestSupport.load("IntroductionScreen");
+
+        loaded.controller().switchToHomeScreen(new ActionEvent());
+
+        assertTrue(scene.getRoot().getStyleClass().contains("login-screen"));
+    }
+
+    @Test
     void homeScreenNavigatesToEverySection() throws Exception {
         FxTestSupport.Loaded<HomeScreenController> loaded = FxTestSupport.load("HomeScreen");
 
@@ -66,6 +78,16 @@ class NavigationControllersTest extends AbstractParkifyTest {
 
         loaded.controller().switchToPaymentInformationScreen(new ActionEvent());
         assertTrue(scene.getRoot().getStyleClass().contains("screen"));
+    }
+
+    @Test
+    void profileSignOutClearsTheSessionAndReturnsToTheCustomerLogin() throws Exception {
+        FxTestSupport.Loaded<MyProfileScreenController> loaded = FxTestSupport.load("MyProfileScreen");
+
+        loaded.controller().signOut(new ActionEvent());
+
+        assertTrue(scene.getRoot().getStyleClass().contains("login-screen"));
+        assertNull(h2db.getCurrentUser().getCustomer());
     }
 
     @Test

@@ -23,7 +23,7 @@ public class SpringInit implements CommandLineRunner{
         h2db.getParkingSpotManager().seedParkingLot();
 
         Customer customer = h2db.getCustomerManager().manageCustomers();
-        h2db.getCurrentUser().setCustomer(customer);
+        h2db.getCustomerAuthManager().seedDemoAccount(customer);
         Car car = h2db.getCarManager().managerCars(customer);
         h2db.getPaymentManager().managerPayments(customer);
 
