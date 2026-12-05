@@ -71,7 +71,6 @@ import schoolProject.Knicks.support.JavaFxTestSupport;
 
 class ParkingLotScreenControllerTest extends AbstractParkifyTest {
 
-    private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d");
     private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("HH:mm");
 
     private FxTestSupport.Loaded<ParkingLotScreenController> loaded;
@@ -124,43 +123,35 @@ class ParkingLotScreenControllerTest extends AbstractParkifyTest {
     }
 
     @Test
-    void closedAndInUseSpotsExplainTheirState() {
+    void closedSpotsExplainTheirState() {
         JavaFxTestSupport.run(() -> {
             try (MockedStatic<UiDialogs> ui = mockStatic(UiDialogs.class)) {
                 selectFloor("Basement");
                 tile("B-05").fire();
                 ui.verify(() -> UiDialogs.info(any(), eq("Spot B-05"),
                         eq("This spot is closed for maintenance.")));
-
-                ParkingSpot freeSpot = spotRepo.findByCode("B-01").orElseThrow();
-                Reservation sameDay = Reservation.builder()
-                        .arrivalTime(LocalDateTime.now().minusHours(1))
-                        .departureTime(LocalDateTime.now().toLocalDate().atTime(23, 59))
-                        .build();
-                activeBySpot().put(freeSpot.getId(), sameDay);
-                invoke("handleSpotClick", new Class[]{ParkingSpot.class, boolean.class},
-                        freeSpot, true);
-                ui.verify(() -> UiDialogs.info(any(), eq("Spot B-01"),
-                        contains("This spot is in use until ")));
-
-                Reservation nextDay = Reservation.builder()
-                        .arrivalTime(LocalDateTime.now().minusHours(1))
-                        .departureTime(LocalDateTime.now().plusDays(1).withHour(12).withMinute(0))
-                        .build();
-                activeBySpot().put(freeSpot.getId(), nextDay);
-                invoke("handleSpotClick", new Class[]{ParkingSpot.class, boolean.class},
-                        freeSpot, true);
-                ui.verify(() -> UiDialogs.info(any(), eq("Spot B-01"),
-                        contains("This spot is in use until " + DATE.format(
-                                nextDay.getDepartureTime()) + " ")));
-
-                activeBySpot().put(freeSpot.getId(), null);
-                invoke("handleSpotClick", new Class[]{ParkingSpot.class, boolean.class},
-                        freeSpot, true);
-                ui.verify(() -> UiDialogs.info(any(), eq("Spot B-01"),
-                        eq("This spot is in use.")));
             }
         });
+    }
+
+    @Test
+    void inUseSpotsOpenTheBookingDialogAndCanBeReservedLater() {
+        long before = reservationRepo.count();
+
+        clickTile("G-01", controls -> {
+            assertEquals(1, dialogs.size());
+            assertTrue(isBookingPane(controls.pane()));
+
+            LocalDate tomorrow = LocalDate.now().plusDays(1);
+            controls.startDate().setValue(tomorrow);
+            controls.startTime().setValue("10:00");
+            controls.endDate().setValue(tomorrow);
+            controls.endTime().setValue("12:00");
+            controls.reserve().fire();
+        }, ui -> ui.verify(() -> UiDialogs.info(any(), eq("Spot G-01 reserved"),
+                contains("Estimated total:"))));
+
+        assertEquals(before + 1, reservationRepo.count());
     }
 
     @Test

@@ -242,26 +242,13 @@ public class ParkingLotScreenController {
         tile.getStyleClass().add(closed ? "spot-closed" : inUse ? "spot-taken" : "spot-free");
         tile.setAccessibleText(spot.getCode() + ", " + spot.getType().getLabel() + ", "
                 + (closed ? "closed" : inUse ? "in use" : "free"));
-        tile.setOnAction(event -> handleSpotClick(spot, inUse));
+        tile.setOnAction(event -> handleSpotClick(spot));
         return tile;
     }
 
-    private void handleSpotClick(ParkingSpot spot, boolean inUse) {
+    private void handleSpotClick(ParkingSpot spot) {
         if (!spot.isAvailable()) {
             showInfo("Spot " + spot.getCode(), "This spot is closed for maintenance.");
-            return;
-        }
-        if (inUse) {
-            Reservation reservation = activeBySpot.get(spot.getId());
-            String until = "";
-            if (reservation != null) {
-                LocalDateTime departure = reservation.getDepartureTime();
-                String when = departure.toLocalDate().equals(LocalDate.now())
-                        ? TIME.format(departure)
-                        : DATE.format(departure) + " " + TIME.format(departure);
-                until = " until " + when;
-            }
-            showInfo("Spot " + spot.getCode(), "This spot is in use" + until + ".");
             return;
         }
         openBookingDialog(spot);
