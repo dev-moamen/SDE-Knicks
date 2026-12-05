@@ -47,7 +47,7 @@
                     <children>
                         <VBox styleClass="page-header" maxWidth="Infinity">
                             <children>
-                                <Label styleClass="eyebrow" text="07 / PLATE SCANNING"/>
+                                <Label styleClass="eyebrow" text="PLATE SCANNING"/>
                                 <Label styleClass="page-title" text="Scan a license plate"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Point the camera at a vehicle. Parkify reads the plate and finds the matching customer record."/>

@@ -41,7 +41,7 @@
                 <Region VBox.vgrow="ALWAYS"/>
                 <VBox styleClass="panel-intro" spacing="8.0">
                     <children>
-                        <Label styleClass="eyebrow, eyebrow-on-dark" text="08 / STAFF ACCESS"/>
+                        <Label styleClass="eyebrow, eyebrow-on-dark" text="STAFF ACCESS"/>
                         <Label styleClass="panel-display" text="Keep the lot moving." wrapText="true" maxWidth="Infinity"/>
                         <Label styleClass="panel-body" wrapText="true" maxWidth="Infinity"
                                text="Look up a customer, review their vehicles and cards, and check their parking transactions in one place."/>
@@ -104,7 +104,7 @@
                 <Region VBox.vgrow="ALWAYS"/>
                 <VBox styleClass="login-form" maxWidth="400.0">
                     <children>
-                        <Label styleClass="eyebrow" text="08 / ADMIN SIGN IN"/>
+                        <Label styleClass="eyebrow" text="ADMIN SIGN IN"/>
                         <Label styleClass="page-title" text="Sign in to the dashboard." wrapText="true"/>
                         <Label styleClass="page-subtitle" wrapText="true"
                                text="Admin access is separate from the customer app. Manage customers, vehicles, and transactions."/>

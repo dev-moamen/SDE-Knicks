@@ -71,4 +71,9 @@ public class CustomerLoginScreenController {
     void switchToIntroductionScreen(ActionEvent event) throws IOException {
         JavaFX.setRoot("/javafxml/IntroductionScreen");
     }
+
+    @FXML
+    void switchToRegisterScreen(ActionEvent event) throws IOException {
+        JavaFX.setRoot("/javafxml/CustomerRegisterScreen");
+    }
 }

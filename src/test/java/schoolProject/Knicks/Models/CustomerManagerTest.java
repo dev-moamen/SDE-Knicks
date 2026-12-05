@@ -1,7 +1,6 @@
 package schoolProject.Knicks.Models;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 import org.junit.jupiter.api.Test;
 import schoolProject.Knicks.support.AbstractParkifyTest;
@@ -22,7 +21,7 @@ class CustomerManagerTest extends AbstractParkifyTest {
         Customer first = h2db.getCustomerManager().manageCustomers();
         Customer second = h2db.getCustomerManager().manageCustomers();
 
-        assertSame(first.getId(), second.getId());
+        assertEquals(first.getId(), second.getId());
         assertEquals(1, customerRepo.count());
     }
 }

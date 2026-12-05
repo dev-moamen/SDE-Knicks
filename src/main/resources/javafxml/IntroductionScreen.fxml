@@ -38,7 +38,7 @@
                 <Region VBox.vgrow="ALWAYS"/>
                 <VBox styleClass="panel-intro" spacing="8.0">
                     <children>
-                        <Label styleClass="eyebrow, eyebrow-on-dark" text="00 / FIND YOUR FLOOR"/>
+                        <Label styleClass="eyebrow, eyebrow-on-dark" text="FIND YOUR FLOOR"/>
                         <Label styleClass="panel-display" text="Find your floor." wrapText="true" maxWidth="Infinity"/>
                         <Label styleClass="panel-body" text="Then find your spot." wrapText="true" maxWidth="Infinity"/>
                     </children>

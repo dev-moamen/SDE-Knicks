@@ -158,4 +158,17 @@ class CustomerLoginScreenControllerTest extends AbstractParkifyTest {
             assertTrue(scene.getRoot().getStyleClass().contains("intro-screen"));
         });
     }
+
+    @Test
+    void createAccountLinkOpensTheRegistrationScreen() {
+        Scene scene = FxTestSupport.installScene();
+
+        JavaFxTestSupport.call(() -> {
+            loaded.controller().switchToRegisterScreen(new ActionEvent());
+            return null;
+        });
+
+        assertNotNull(scene.getRoot().lookup("#nameField"));
+        assertNotNull(scene.getRoot().lookup("#confirmPasswordField"));
+    }
 }

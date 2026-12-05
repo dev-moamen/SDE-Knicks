@@ -48,7 +48,7 @@
                     <children>
                         <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="eyebrow" text="05 / YOUR VEHICLES"/>
+                                <Label styleClass="eyebrow" text="YOUR VEHICLES"/>
                                 <Label styleClass="page-title" text="My cars"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Add a car or review the vehicles saved to your account."/>

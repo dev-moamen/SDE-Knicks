@@ -23,7 +23,7 @@ Parkify opens as a native JavaFX desktop window.
 | Customer (driver) | `lajos@parkify.local` | `parkify123` |
 | Admin / staff | `admin` | `admin123` |
 
-Both passwords are stored as BCrypt hashes. The driver app opens the customer sign-in screen from the introduction screen, and **My Profile** has a **Sign out** button.
+Both passwords are stored as BCrypt hashes. The driver app opens the customer sign-in screen from the introduction screen, **Create an account** opens self-registration, and **My Profile** has a **Sign out** button.
 
 ## Database console
 

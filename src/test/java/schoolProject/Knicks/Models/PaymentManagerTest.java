@@ -1,7 +1,6 @@
 package schoolProject.Knicks.Models;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.List;
 
@@ -20,7 +19,7 @@ class PaymentManagerTest extends AbstractParkifyTest {
         assertEquals("Lajos", payment.getName());
         assertEquals(8, payment.getMonth());
         assertEquals(2029, payment.getYear());
-        assertSame(customer.getId(), payment.getCustomer().getId());
+        assertEquals(customer.getId(), payment.getCustomer().getId());
     }
 
     @Test

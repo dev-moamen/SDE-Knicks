@@ -47,7 +47,7 @@
                     <children>
                         <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="eyebrow" text="03 / PARKING ACTIVITY"/>
+                                <Label styleClass="eyebrow" text="PARKING ACTIVITY"/>
                                 <Label styleClass="page-title" text="My reservations"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Review your past and upcoming parking sessions."/>

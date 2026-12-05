@@ -40,7 +40,7 @@
                 <Region VBox.vgrow="ALWAYS"/>
                 <VBox styleClass="panel-intro" spacing="8.0">
                     <children>
-                        <Label styleClass="eyebrow, eyebrow-on-dark" text="01 / DRIVER ACCESS"/>
+                        <Label styleClass="eyebrow, eyebrow-on-dark" text="DRIVER ACCESS"/>
                         <Label styleClass="panel-display" text="Find your floor." wrapText="true" maxWidth="Infinity"/>
                         <Label styleClass="panel-body" wrapText="true" maxWidth="Infinity"
                                text="Sign in to see live availability, reserve a spot, and manage your vehicles."/>
@@ -103,7 +103,7 @@
                 <Region VBox.vgrow="ALWAYS"/>
                 <VBox styleClass="login-form" maxWidth="400.0">
                     <children>
-                        <Label styleClass="eyebrow" text="01 / CUSTOMER SIGN IN"/>
+                        <Label styleClass="eyebrow" text="CUSTOMER SIGN IN"/>
                         <Label styleClass="page-title" text="Sign in to Parkify." wrapText="true"/>
                         <Label styleClass="page-subtitle" wrapText="true"
                                text="Use your Parkify account to see live availability and reserve a spot."/>
@@ -129,6 +129,12 @@
                                 onAction="#signIn"
                                 styleClass="btn, btn-primary, login-button"
                                 text="Sign in"
+                                maxWidth="Infinity"/>
+                        <Button fx:id="createAccountButton"
+                                mnemonicParsing="false"
+                                onAction="#switchToRegisterScreen"
+                                styleClass="btn, btn-secondary, login-button"
+                                text="Create an account"
                                 maxWidth="Infinity"/>
                         <Label fx:id="hintLabel" styleClass="login-hint" wrapText="true" maxWidth="400.0"/>
                     </children>

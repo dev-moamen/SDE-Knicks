@@ -2,7 +2,6 @@ package schoolProject.Knicks.Models;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 
 import java.util.List;
 
@@ -22,7 +21,7 @@ class CarManagerTest extends AbstractParkifyTest {
         assertEquals("Golf", car.getModel());
         assertEquals("Red", car.getColor());
         assertEquals(2019, car.getYear());
-        assertSame(customer.getId(), car.getCustomer().getId());
+        assertEquals(customer.getId(), car.getCustomer().getId());
     }
 
     @Test

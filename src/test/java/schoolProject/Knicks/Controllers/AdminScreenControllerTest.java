@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Method;
@@ -184,8 +183,8 @@ class AdminScreenControllerTest extends AbstractParkifyTest {
 
             assertNull(converter.fromString(null));
             assertNull(converter.fromString("   "));
-            assertSame(customer.getId(), converter.fromString(converter.toString(customer)).getId());
-            assertSame(customer.getId(), converter.fromString("no such customer").getId());
+            assertEquals(customer.getId(), converter.fromString(converter.toString(customer)).getId());
+            assertEquals(customer.getId(), converter.fromString("no such customer").getId());
 
             picker.getEditor().setText("no-match-at-all");
             assertNull(converter.fromString("no-match-at-all"));

@@ -48,7 +48,7 @@
                     <children>
                         <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="eyebrow" text="06 / BILLING"/>
+                                <Label styleClass="eyebrow" text="BILLING"/>
                                 <Label styleClass="page-title" text="Payment information"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Add or review the payment card saved to your account."/>

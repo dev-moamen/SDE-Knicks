@@ -49,7 +49,7 @@
                     <children>
                         <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="eyebrow" text="09 / CUSTOMER LOOKUP"/>
+                                <Label styleClass="eyebrow" text="CUSTOMER LOOKUP"/>
                                 <Label styleClass="page-title" text="Admin dashboard"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Search the full customer database, then review their vehicles, cards, and transactions."/>

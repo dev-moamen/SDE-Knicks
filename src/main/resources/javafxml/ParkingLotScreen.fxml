@@ -48,7 +48,7 @@
                             <children>
                                 <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                                     <children>
-                                        <Label styleClass="eyebrow" text="02 / LIVE AVAILABILITY"/>
+                                        <Label styleClass="eyebrow" text="LIVE AVAILABILITY"/>
                                         <Label fx:id="floorTitle" styleClass="page-title" text="Parking lot"/>
                                         <Label fx:id="floorSubtitle" styleClass="page-subtitle" wrapText="true"/>
                                     </children>

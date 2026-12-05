@@ -45,7 +45,7 @@
                     <children>
                         <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="eyebrow" text="01 / DRIVER DIRECTORY"/>
+                                <Label styleClass="eyebrow" text="DRIVER DIRECTORY"/>
                                 <Label styleClass="page-title" text="Where to?" wrapText="true"/>
                                 <Label styleClass="page-subtitle" wrapText="true"
                                        text="Manage your vehicles, find a space, and keep track of your visits."/>
