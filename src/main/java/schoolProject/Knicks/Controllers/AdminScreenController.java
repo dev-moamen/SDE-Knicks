@@ -1,18 +1,24 @@
 package schoolProject.Knicks.Controllers;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -24,8 +30,16 @@ import schoolProject.Knicks.Models.Customer;
 import schoolProject.Knicks.Models.CustomerRepo;
 import schoolProject.Knicks.Models.Payment;
 import schoolProject.Knicks.Models.PaymentRepo;
+import schoolProject.Knicks.Models.PriceFormat;
+import schoolProject.Knicks.Models.Transaction;
+import schoolProject.Knicks.Models.TransactionRepo;
+import schoolProject.Knicks.PlateScanSession;
+import schoolProject.Knicks.PlateScanner;
 
 public class AdminScreenController {
+
+    private static final DateTimeFormatter TRANSACTION_TIME =
+            DateTimeFormatter.ofPattern("MMM d, HH:mm");
 
     @FXML private ComboBox<Customer> customerPicker;
     @FXML private Label customerSummary;
@@ -42,16 +56,55 @@ public class AdminScreenController {
     @FXML private TableColumn<Payment, String> nameEntry;
     @FXML private TableColumn<Payment, String> expiryEntry;
 
+    @FXML private TableView<Transaction> transactionTable;
+    @FXML private TableColumn<Transaction, LocalDateTime> paidEntry;
+    @FXML private TableColumn<Transaction, String> spotEntry;
+    @FXML private TableColumn<Transaction, BigDecimal> amountEntry;
+
     private final ObservableList<Customer> allCustomers = FXCollections.observableArrayList();
     private final ObservableList<Car> cars = FXCollections.observableArrayList();
     private final ObservableList<Payment> payments = FXCollections.observableArrayList();
+    private final ObservableList<Transaction> transactions = FXCollections.observableArrayList();
     private FilteredList<Customer> filteredCustomers;
 
     @FXML
     public void initialize() {
         setupCarsTable();
         setupPaymentTable();
+        setupTransactionTable();
         setupCustomerPicker();
+        Platform.runLater(this::applyPendingScan);
+    }
+
+    private void applyPendingScan() {
+        Car scanned = PlateScanSession.consume();
+        if (scanned == null) {
+            return;
+        }
+
+        Customer owner = scanned.getCustomer();
+        if (owner == null) {
+            return;
+        }
+
+        Customer listed = allCustomers.stream()
+                .filter(candidate -> candidate.getId() == owner.getId())
+                .findFirst()
+                .orElse(owner);
+        customerPicker.setValue(listed);
+
+        String scannedKey = PlateScanner.normalizePlate(scanned.getLicensePlate());
+        Car row = cars.stream()
+                .filter(car -> scannedKey.equals(PlateScanner.normalizePlate(car.getLicensePlate())))
+                .findFirst()
+                .orElse(null);
+        if (row != null) {
+            carsTable.getSelectionModel().select(row);
+            carsTable.scrollTo(row);
+        }
+
+        customerSummary.setText("Scanned plate " + scanned.getLicensePlate()
+                + "  \u00b7  " + customerSummary.getText());
     }
 
     private void setupCarsTable() {
@@ -61,8 +114,9 @@ public class AdminScreenController {
         colorEntry.setCellValueFactory(new PropertyValueFactory<>("color"));
         yearEntry.setCellValueFactory(new PropertyValueFactory<>("year"));
 
+        carsTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         carsTable.setItems(cars);
-        carsTable.setPlaceholder(new Label("Select a customer to see their vehicles."));
+        carsTable.setPlaceholder(emptyState("Select a customer to see their vehicles."));
     }
 
     private void setupPaymentTable() {
@@ -72,8 +126,46 @@ public class AdminScreenController {
         expiryEntry.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
                 String.format("%02d/%02d", cell.getValue().getMonth(), cell.getValue().getYear() % 100)));
 
+        paymentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         paymentTable.setItems(payments);
-        paymentTable.setPlaceholder(new Label("Select a customer to see their payment methods."));
+        paymentTable.setPlaceholder(emptyState("Select a customer to see their payment methods."));
+    }
+
+    private void setupTransactionTable() {
+        paidEntry.setCellValueFactory(cell ->
+                new ReadOnlyObjectWrapper<>(cell.getValue().getPaidAt()));
+        spotEntry.setCellValueFactory(cell -> new ReadOnlyStringWrapper(
+                cell.getValue().getReservation() == null
+                        || cell.getValue().getReservation().getSpot() == null
+                        ? ""
+                        : cell.getValue().getReservation().getSpot().getCode()));
+        amountEntry.setCellValueFactory(cell ->
+                new ReadOnlyObjectWrapper<>(cell.getValue().getAmount()));
+
+        paidEntry.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(LocalDateTime value, boolean empty) {
+                super.updateItem(value, empty);
+                setText(empty || value == null ? null : TRANSACTION_TIME.format(value));
+            }
+        });
+        amountEntry.setCellFactory(column -> {
+            TableCell<Transaction, BigDecimal> cell = new TableCell<>() {
+                @Override
+                protected void updateItem(BigDecimal value, boolean empty) {
+                    super.updateItem(value, empty);
+                    setText(empty || value == null ? null : PriceFormat.euro(value));
+                    setAlignment(Pos.CENTER_RIGHT);
+                }
+            };
+            cell.getStyleClass().add("numeric-cell");
+            return cell;
+        });
+        amountEntry.getStyleClass().add("numeric-column");
+
+        transactionTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        transactionTable.setItems(transactions);
+        transactionTable.setPlaceholder(emptyState("Select a customer to see their transactions."));
     }
 
     private void setupCustomerPicker() {
@@ -149,17 +241,24 @@ public class AdminScreenController {
             customerSummary.setText("No customer selected");
             cars.clear();
             payments.clear();
+            transactions.clear();
             return;
         }
 
         cars.setAll(JavaFX.getBean(CarRepo.class).findByCustomerId(customer.getId()));
         payments.setAll(JavaFX.getBean(PaymentRepo.class).findByCustomerId(customer.getId()));
+        transactions.setAll(JavaFX.getBean(TransactionRepo.class)
+                .findByReservationCustomerIdOrderByPaidAtDesc(customer.getId()));
 
         int vehicleCount = cars.size();
         int paymentCount = payments.size();
+        int transactionCount = transactions.size();
         customerSummary.setText("Viewing " + displayName(customer)
                 + "  \u00b7  " + vehicleCount + (vehicleCount == 1 ? " vehicle" : " vehicles")
-                + "  \u00b7  " + paymentCount + (paymentCount == 1 ? " payment method" : " payment methods"));
+                + "  \u00b7  " + paymentCount
+                + (paymentCount == 1 ? " payment method" : " payment methods")
+                + "  \u00b7  " + transactionCount
+                + (transactionCount == 1 ? " transaction" : " transactions"));
     }
 
     private String displayName(Customer customer) {
@@ -186,6 +285,13 @@ public class AdminScreenController {
         String digits = Long.toString(number);
         String lastFour = digits.length() <= 4 ? digits : digits.substring(digits.length() - 4);
         return "\u2022\u2022\u2022\u2022 " + lastFour;
+    }
+
+    private Label emptyState(String text) {
+        Label label = new Label(text);
+        label.getStyleClass().add("empty-state");
+        label.setWrapText(true);
+        return label;
     }
 
     @FXML

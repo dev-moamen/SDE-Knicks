@@ -5,69 +5,163 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" prefHeight="800.0" prefWidth="800.0"
+<BorderPane styleClass="screen" prefHeight="820.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="schoolProject.Knicks.Controllers.MyCarsScreenController">
     <top>
-        <HBox styleClass="header">
+        <HBox styleClass="app-bar" alignment="CENTER_LEFT">
             <children>
+                <HBox styleClass="brand-lockup" alignment="BOTTOM_LEFT" spacing="2.0">
+                    <children>
+                        <ImageView fitHeight="39.5" preserveRatio="true">
+                            <image>
+                                <Image url="@parkify-logo-bar.png"/>
+                            </image>
+                        </ImageView>
+                    </children>
+                </HBox>
+                <Region styleClass="app-bar-divider"/>
                 <Button fx:id="myCarsBack"
                         mnemonicParsing="false"
                         onAction="#switchToMyProfileScreen"
-                        styleClass="btn, btn-back"
-                        text="Back"/>
-                <Label alignment="CENTER" maxWidth="Infinity" styleClass="title" text="My Cars"
-                       HBox.hgrow="ALWAYS"/>
-                <Region styleClass="header-spacer"/>
+                        styleClass="btn-back"
+                        text="←  Back"/>
+                <Label styleClass="app-bar-context" text="MY PROFILE"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="app-bar-meta" text="GARAGE"/>
             </children>
         </HBox>
     </top>
     <center>
-        <VBox styleClass="content">
+        <StackPane styleClass="canvas">
             <children>
-                <VBox styleClass="page-intro">
-                    <Label styleClass="eyebrow" text="YOUR VEHICLES"/>
-                    <Label styleClass="subtitle" text="Add a car or review the vehicles saved to your account."/>
-                </VBox>
-                <HBox alignment="CENTER" spacing="24.0">
+                <VBox styleClass="page" maxWidth="1120.0" maxHeight="Infinity" alignment="TOP_LEFT">
                     <children>
-                        <VBox styleClass="form-card" prefWidth="250.0">
+                        <VBox styleClass="page-header">
                             <children>
-                                <Label styleClass="field-label" text="LICENSE PLATE"/>
-                                <TextField fx:id="licensePlateLoader" styleClass="field"/>
-                                <Label styleClass="field-label" text="BRAND"/>
-                                <TextField fx:id="brandLoader" styleClass="field"/>
-                                <Label styleClass="field-label" text="MODEL"/>
-                                <TextField fx:id="modelLoader" styleClass="field"/>
-                                <Label styleClass="field-label" text="COLOR"/>
-                                <TextField fx:id="colorLoader" styleClass="field"/>
-                                <Label styleClass="field-label" text="MANUFACTURE YEAR"/>
-                                <TextField fx:id="yearLoader" styleClass="field"/>
-                                <Button fx:id="carInputButton"
-                                        mnemonicParsing="false"
-                                        onAction="#loadCarInputs"
-                                        styleClass="btn, btn-small"
-                                        text="Add car"/>
+                                <Label styleClass="eyebrow" text="YOUR VEHICLES"/>
+                                <Label styleClass="page-title" text="My cars"/>
+                                <Label styleClass="page-subtitle" wrapText="true"
+                                       text="Add a car or review the vehicles saved to your account."/>
                             </children>
                         </VBox>
-                        <TableView fx:id="carsTable" prefHeight="460.0" prefWidth="430.0">
-                            <columns>
-                                <TableColumn fx:id="licensePlateEntry" prefWidth="105.0" text="License Plate"/>
-                                <TableColumn fx:id="brandEntry" prefWidth="85.0" text="Manufacturer"/>
-                                <TableColumn fx:id="modelEntry" prefWidth="100.0" text="Model"/>
-                                <TableColumn fx:id="colorEntry" prefWidth="75.0" text="Color"/>
-                                <TableColumn fx:id="yearEntry" prefWidth="65.0" text="Year"/>
-                            </columns>
-                        </TableView>
+
+                        <HBox styleClass="split" alignment="TOP_LEFT" spacing="24.0" VBox.vgrow="ALWAYS">
+                            <children>
+                                <VBox styleClass="panel, form-panel" prefWidth="340.0" minWidth="320.0" maxWidth="340.0">
+                                    <children>
+                                        <Label styleClass="panel-title" text="Add a vehicle"/>
+                                        <Label styleClass="panel-caption" wrapText="true"
+                                               text="All fields are required. The plate can use letters, numbers, and dashes."/>
+                                        <VBox styleClass="form-fields" spacing="14.0">
+                                            <children>
+                                                <VBox styleClass="field-group">
+                                                    <children>
+                                                        <Label styleClass="field-label" text="LICENSE PLATE"
+                                                               labelFor="$licensePlateLoader"/>
+                                                        <TextField fx:id="licensePlateLoader" styleClass="field"
+                                                                   promptText="1-ABC-123" maxWidth="Infinity"/>
+                                                    </children>
+                                                </VBox>
+                                                <HBox styleClass="field-row" spacing="12.0">
+                                                    <children>
+                                                        <VBox styleClass="field-group" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="BRAND"
+                                                                       labelFor="$brandLoader"/>
+                                                                <TextField fx:id="brandLoader" styleClass="field"
+                                                                           promptText="Volkswagen" maxWidth="Infinity"/>
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox styleClass="field-group" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="MODEL"
+                                                                       labelFor="$modelLoader"/>
+                                                                <TextField fx:id="modelLoader" styleClass="field"
+                                                                           promptText="Golf" maxWidth="Infinity"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <HBox styleClass="field-row" spacing="12.0">
+                                                    <children>
+                                                        <VBox styleClass="field-group" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="COLOR"
+                                                                       labelFor="$colorLoader"/>
+                                                                <TextField fx:id="colorLoader" styleClass="field"
+                                                                           promptText="Red" maxWidth="Infinity"/>
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox styleClass="field-group" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="field-label" text="MANUFACTURE YEAR"
+                                                                       labelFor="$yearLoader"/>
+                                                                <TextField fx:id="yearLoader" styleClass="field"
+                                                                           promptText="2019" maxWidth="Infinity"/>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                            </children>
+                                        </VBox>
+                                        <Region VBox.vgrow="ALWAYS"/>
+                                        <Button fx:id="carInputButton"
+                                                mnemonicParsing="false"
+                                                onAction="#loadCarInputs"
+                                                styleClass="btn, btn-primary"
+                                                text="Add car"
+                                                maxWidth="Infinity"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox styleClass="panel, table-panel" maxWidth="Infinity" maxHeight="Infinity"
+                                      HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <HBox styleClass="panel-header-row" alignment="CENTER_LEFT">
+                                            <children>
+                                                <VBox spacing="4.0">
+                                                    <children>
+                                                        <Label styleClass="panel-title" text="Saved vehicles"/>
+                                                        <Label styleClass="panel-caption"
+                                                               text="Vehicles attached to your account."/>
+                                                    </children>
+                                                </VBox>
+                                                <Region HBox.hgrow="ALWAYS"/>
+                                                <Label styleClass="panel-badge" text="YOUR GARAGE"/>
+                                            </children>
+                                        </HBox>
+                                        <TableView fx:id="carsTable" styleClass="data-table" VBox.vgrow="ALWAYS"
+                                                   maxWidth="Infinity" minHeight="0.0" fixedCellSize="46.0">
+                                            <columns>
+                                                <TableColumn fx:id="licensePlateEntry" prefWidth="135.0" minWidth="90.0"
+                                                             text="LICENSE PLATE"/>
+                                                <TableColumn fx:id="brandEntry" prefWidth="130.0" minWidth="80.0"
+                                                             text="BRAND"/>
+                                                <TableColumn fx:id="modelEntry" prefWidth="120.0" minWidth="75.0"
+                                                             text="MODEL"/>
+                                                <TableColumn fx:id="colorEntry" prefWidth="90.0" minWidth="60.0"
+                                                             text="COLOR"/>
+                                                <TableColumn fx:id="yearEntry" prefWidth="80.0" minWidth="60.0"
+                                                             text="YEAR"/>
+                                            </columns>
+                                        </TableView>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
                     </children>
-                </HBox>
+                </VBox>
             </children>
-        </VBox>
+        </StackPane>
     </center>
 </BorderPane>

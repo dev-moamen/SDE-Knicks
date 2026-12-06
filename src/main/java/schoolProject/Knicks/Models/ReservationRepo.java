@@ -19,4 +19,9 @@ public interface ReservationRepo extends JpaRepository<Reservation, Long> {
 
     @Query("select r from Reservation r where r.arrivalTime <= :now and r.departureTime > :now")
     List<Reservation> findActiveAt(@Param("now") LocalDateTime now);
+
+    @Query("select r from Reservation r where r.spot.id = :spotId "
+            + "and r.departureTime > :now order by r.arrivalTime asc")
+    List<Reservation> findCurrentForSpot(@Param("spotId") long spotId,
+                                         @Param("now") LocalDateTime now);
 }

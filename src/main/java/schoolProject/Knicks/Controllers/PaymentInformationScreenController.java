@@ -1,16 +1,19 @@
 package schoolProject.Knicks.Controllers;
 
 import java.io.IOException;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Window;
 import schoolProject.Knicks.JavaFX;
+import schoolProject.Knicks.UiDialogs;
 import schoolProject.Knicks.Models.Customer;
 import schoolProject.Knicks.Models.CurrentUser;
 import schoolProject.Knicks.Models.Payment;
@@ -25,7 +28,7 @@ public class PaymentInformationScreenController {
     @FXML private TextField nameLoader;
 
     @FXML private TableView<Payment> paymentTable;
-    @FXML private TableColumn<Payment, Long> cardNumberEntry;
+    @FXML private TableColumn<Payment, String> cardNumberEntry;
     @FXML private TableColumn<Payment, Integer> monthEntry;
     @FXML private TableColumn<Payment, Integer> yearEntry;
     @FXML private TableColumn<Payment, Integer> cvvEntry;
@@ -36,8 +39,8 @@ public class PaymentInformationScreenController {
 
     @FXML
     public void initialize() {
-        cardNumberEntry.setCellValueFactory(
-                new PropertyValueFactory<>("number"));
+        cardNumberEntry.setCellValueFactory(cell ->
+                new ReadOnlyStringWrapper(maskCardNumber(cell.getValue().getNumber())));
         monthEntry.setCellValueFactory(
                 new PropertyValueFactory<>("month"));
         yearEntry.setCellValueFactory(
@@ -48,7 +51,12 @@ public class PaymentInformationScreenController {
                 new PropertyValueFactory<>("name"));
 
         if (paymentTable != null) {
+            paymentTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
             paymentTable.setItems(payments);
+            Label empty = new Label("No cards yet. Add a payment card using the form.");
+            empty.getStyleClass().add("empty-state");
+            empty.setWrapText(true);
+            paymentTable.setPlaceholder(empty);
         }
 
         loadPayments();
@@ -134,10 +142,14 @@ public class PaymentInformationScreenController {
         nameLoader.clear();
     }
 
+    private String maskCardNumber(long number) {
+        String digits = Long.toString(number);
+        String lastFour = digits.length() <= 4 ? digits : digits.substring(digits.length() - 4);
+        return "\u2022\u2022\u2022\u2022 " + lastFour;
+    }
+
     private void showAlert(String message) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        Window owner = paymentTable.getScene() == null ? null : paymentTable.getScene().getWindow();
+        UiDialogs.warning(owner, "Check your details", message);
     }
 }

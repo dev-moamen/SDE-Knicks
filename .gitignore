@@ -11,7 +11,6 @@ data/
 target/
 build/
 out/
-!.mvn/wrapper/maven-wrapper.jar   # keep the wrapper JAR if you use it
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -82,7 +81,6 @@ image/
 # Miscellaneous / personal files you probably don’t want to version
 # -------------------------------------------------
 # Maven wrapper scripts (keep them, but you can ignore the .bat/.sh if you wish)
-.mvn/wrapper/maven-wrapper.properties
 
 # Gradle wrapper (if you use Gradle)
 gradle/

@@ -4,28 +4,118 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane prefHeight="800.0" prefWidth="800.0" styleClass="screen" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="schoolProject.Knicks.Controllers.IntroductionScreenController">
+<GridPane styleClass="intro-screen" prefHeight="820.0" prefWidth="1180.0"
+          xmlns="http://javafx.com/javafx/26"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="schoolProject.Knicks.Controllers.IntroductionScreenController">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="52.5" hgrow="ALWAYS"/>
+        <ColumnConstraints percentWidth="47.5" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
     <children>
-        <VBox alignment="CENTER" spacing="18.0" styleClass="content">
+        <VBox styleClass="split-asphalt" GridPane.columnIndex="0">
             <children>
-                <ImageView fitHeight="220.0" fitWidth="480.0" pickOnBounds="true" preserveRatio="true">
-                    <image>
-                        <Image url="@parkifyLogo.png" />
-                    </image>
-                </ImageView>
-                <Label styleClass="subtitle" text="Find parking, effortlessly" />
-                <Button fx:id="getStarted" mnemonicParsing="false" onAction="#switchToHomeScreen" styleClass="btn, btn-primary" text="Get Started" />
+                <HBox styleClass="brand-hero" alignment="BOTTOM_LEFT" spacing="0.0"
+                      minWidth="0.0" prefWidth="0.0" maxWidth="Infinity">
+                    <children>
+                        <ImageView fitHeight="172.5" preserveRatio="true">
+                            <image>
+                                <Image url="@parkify-logo-hero.png"/>
+                            </image>
+                        </ImageView>
+                    </children>
+                </HBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="panel-intro" spacing="8.0">
+                    <children>
+                        <Label styleClass="eyebrow, eyebrow-on-dark" text="FIND YOUR FLOOR"/>
+                        <Label styleClass="panel-display" text="Find your floor." wrapText="true" maxWidth="Infinity"/>
+                        <Label styleClass="panel-body" text="Then find your spot." wrapText="true" maxWidth="Infinity"/>
+                    </children>
+                </VBox>
+                <VBox styleClass="level-stack" spacing="8.0">
+                    <children>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-basement" text="B"/>
+                                <Label styleClass="level-name" text="Basement"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Compact + standard"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-ground" text="G"/>
+                                <Label styleClass="level-name" text="Ground"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Accessible + EV"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-one" text="1"/>
+                                <Label styleClass="level-name" text="Level 1"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Accessible + EV"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-rooftop" text="R"/>
+                                <Label styleClass="level-name" text="Rooftop"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Open-air standard"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label styleClass="panel-foot" text="FOUR FLOORS  ·  LIVE AVAILABILITY"/>
             </children>
         </VBox>
-        <Button fx:id="admin" mnemonicParsing="false" onAction="#switchToAdminScreen"
-                styleClass="btn, btn-back" text="Admin" StackPane.alignment="BOTTOM_RIGHT">
-            <StackPane.margin>
-                <Insets bottom="24.0" right="24.0" />
-            </StackPane.margin>
-        </Button>
+
+        <VBox styleClass="intro-paper" GridPane.columnIndex="1">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="admin"
+                                mnemonicParsing="false"
+                                onAction="#switchToAdminScreen"
+                                styleClass="btn-ghost"
+                                text="Staff sign in  →"/>
+                    </children>
+                </HBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="intro-copy" spacing="18.0" maxWidth="430.0">
+                    <children>
+                        <Label styleClass="eyebrow" text="WELCOME TO PARKIFY"/>
+                        <Label styleClass="intro-title" text="Find parking, effortlessly." wrapText="true"/>
+                        <Label styleClass="intro-sub" wrapText="true"
+                               text="Choose a floor, see what's free, and reserve your spot before you drive in."/>
+                        <Button fx:id="getStarted"
+                                mnemonicParsing="false"
+                                onAction="#switchToHomeScreen"
+                                styleClass="btn, btn-primary, intro-cta"
+                                text="Get Started      →"
+                                maxWidth="260.0"/>
+                        <Label styleClass="intro-note" wrapText="true"
+                               text="Your vehicles, cards, and reservations stay together in one account."/>
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label styleClass="page-footnote" text="Parkify · Native desktop parking"/>
+            </children>
+        </VBox>
     </children>
-</StackPane>
+</GridPane>

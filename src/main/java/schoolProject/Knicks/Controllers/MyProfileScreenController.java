@@ -4,6 +4,7 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import schoolProject.Knicks.JavaFX;
+import schoolProject.Knicks.Models.CurrentUser;
 
 public class MyProfileScreenController {
 
@@ -20,5 +21,11 @@ public class MyProfileScreenController {
     @FXML
     void switchToPaymentInformationScreen(ActionEvent event) throws IOException {
         JavaFX.setRoot("/javafxml/PaymentInformationScreen");
+    }
+
+    @FXML
+    void signOut(ActionEvent event) throws IOException {
+        JavaFX.getBean(CurrentUser.class).setCustomer(null);
+        JavaFX.setRoot("/javafxml/CustomerLoginScreen");
     }
 }

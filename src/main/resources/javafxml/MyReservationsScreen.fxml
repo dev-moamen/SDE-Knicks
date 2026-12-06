@@ -4,46 +4,91 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane styleClass="screen" prefHeight="800.0" prefWidth="800.0"
+<BorderPane styleClass="screen" prefHeight="820.0" prefWidth="1180.0"
             xmlns="http://javafx.com/javafx/26"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="schoolProject.Knicks.Controllers.MyReservationsScreenController">
     <top>
-        <HBox styleClass="header">
+        <HBox styleClass="app-bar" alignment="CENTER_LEFT">
             <children>
+                <HBox styleClass="brand-lockup" alignment="BOTTOM_LEFT" spacing="2.0">
+                    <children>
+                        <ImageView fitHeight="39.5" preserveRatio="true">
+                            <image>
+                                <Image url="@parkify-logo-bar.png"/>
+                            </image>
+                        </ImageView>
+                    </children>
+                </HBox>
+                <Region styleClass="app-bar-divider"/>
                 <Button fx:id="myReservationsBack"
                         mnemonicParsing="false"
                         onAction="#switchToHomeScreen"
-                        styleClass="btn, btn-back"
-                        text="Back"/>
-                <Label alignment="CENTER" maxWidth="Infinity" styleClass="title" text="My Reservations"
-                       HBox.hgrow="ALWAYS"/>
-                <Region styleClass="header-spacer"/>
+                        styleClass="btn-back"
+                        text="←  Back"/>
+                <Label styleClass="app-bar-context" text="DRIVER APP"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="app-bar-meta" text="RESERVATIONS"/>
             </children>
         </HBox>
     </top>
     <center>
-        <VBox styleClass="content">
+        <StackPane styleClass="canvas">
             <children>
-                <VBox styleClass="page-intro">
-                    <Label styleClass="eyebrow" text="PARKING ACTIVITY"/>
-                    <Label styleClass="subtitle" text="Review your past and upcoming parking sessions."/>
+                <VBox styleClass="page" maxWidth="1120.0" maxHeight="Infinity" alignment="TOP_LEFT">
+                    <children>
+                        <VBox styleClass="page-header">
+                            <children>
+                                <Label styleClass="eyebrow" text="PARKING ACTIVITY"/>
+                                <Label styleClass="page-title" text="My reservations"/>
+                                <Label styleClass="page-subtitle" wrapText="true"
+                                       text="Review your past and upcoming parking sessions."/>
+                            </children>
+                        </VBox>
+
+                        <VBox styleClass="panel, table-panel" VBox.vgrow="ALWAYS" maxHeight="Infinity">
+                            <children>
+                                <HBox styleClass="panel-header-row" alignment="CENTER_LEFT">
+                                    <children>
+                                        <VBox spacing="4.0">
+                                            <children>
+                                                <Label styleClass="panel-title" text="Reservation history"/>
+                                                <Label styleClass="panel-caption"
+                                                       text="Newest reservations appear first."/>
+                                            </children>
+                                        </VBox>
+                                        <Region HBox.hgrow="ALWAYS"/>
+                                        <Label styleClass="panel-badge" text="ALL VISITS"/>
+                                    </children>
+                                </HBox>
+                                <TableView fx:id="reservationsTable" styleClass="data-table" VBox.vgrow="ALWAYS"
+                                           maxWidth="Infinity" minHeight="0.0" fixedCellSize="46.0">
+                                    <columns>
+                                        <TableColumn fx:id="arrivalTimeEntry" prefWidth="190.0" minWidth="130.0"
+                                                     text="ARRIVAL"/>
+                                        <TableColumn fx:id="departureTimeEntry" prefWidth="190.0" minWidth="130.0"
+                                                     text="DEPARTURE"/>
+                                        <TableColumn fx:id="spotEntry" prefWidth="150.0" minWidth="100.0"
+                                                     text="SPOT"/>
+                                        <TableColumn fx:id="licensePlateEntry" prefWidth="190.0" minWidth="130.0"
+                                                     text="LICENSE PLATE"/>
+                                        <TableColumn fx:id="costEntry" prefWidth="130.0" minWidth="90.0"
+                                                     text="COST"/>
+                                    </columns>
+                                </TableView>
+                            </children>
+                        </VBox>
+                    </children>
                 </VBox>
-                <TableView fx:id="reservationsTable" prefHeight="560.0" prefWidth="720.0" maxWidth="720.0">
-                    <columns>
-                        <TableColumn fx:id="arrivalTimeEntry" prefWidth="145.0" text="Arrival Time"/>
-                        <TableColumn fx:id="departureTimeEntry" prefWidth="155.0" text="Departure Time"/>
-                        <TableColumn fx:id="spotEntry" prefWidth="125.0" text="Parking Spot"/>
-                        <TableColumn fx:id="licensePlateEntry" prefWidth="165.0" text="License Plate"/>
-                        <TableColumn fx:id="costEntry" prefWidth="120.0" text="Cost"/>
-                    </columns>
-                </TableView>
             </children>
-        </VBox>
+        </StackPane>
     </center>
 </BorderPane>
