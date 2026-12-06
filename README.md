@@ -130,7 +130,7 @@ Run the full build with coverage enforcement:
 ./mvnw verify
 ```
 
-`verify` runs the full suite (currently 168 tests) and enforces **100% JaCoCo line and branch coverage**. Tests use an in-memory H2 database and a JavaFX test harness.
+`verify` runs the full suite (currently 168 tests) and enforces **100% JaCoCo line and branch coverage**. The build log prints the totals, and the full HTML report is written to `target/site/jacoco/index.html`. Tests use an in-memory H2 database and a JavaFX test harness.
 
 ## Project structure
 
