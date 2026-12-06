@@ -25,13 +25,28 @@ class CarManagerTest extends AbstractParkifyTest {
     }
 
     @Test
+    void seedsTheDemoBmwAlongsideTheDemoCar() {
+        Customer customer = savedCustomer("Lajos");
+
+        h2db.getCarManager().managerCars(customer);
+
+        Car bmw = carRepo.findById("B-58-BPS").orElseThrow();
+        assertEquals("BMW", bmw.getManufacturer());
+        assertEquals("M3", bmw.getModel());
+        assertEquals("Blue", bmw.getColor());
+        assertEquals(2018, bmw.getYear());
+        assertEquals(customer.getId(), bmw.getCustomer().getId());
+        assertEquals(2, carRepo.count());
+    }
+
+    @Test
     void reusesAnExistingCarOnLaterCalls() {
         Customer customer = savedCustomer("Lajos");
         Car first = h2db.getCarManager().managerCars(customer);
         Car second = h2db.getCarManager().managerCars(customer);
 
         assertEquals(first.getLicensePlate(), second.getLicensePlate());
-        assertEquals(1, carRepo.count());
+        assertEquals(2, carRepo.count());
     }
 
     @Test

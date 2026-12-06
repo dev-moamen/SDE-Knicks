@@ -64,12 +64,12 @@ class AdminScreenControllerTest extends AbstractParkifyTest {
             Customer customer = picker.getItems().get(0);
             picker.setValue(customer);
 
-            assertEquals(1, carsTable().getItems().size());
+            assertEquals(2, carsTable().getItems().size());
             assertEquals(1, paymentsTable().getItems().size());
             assertEquals(1, transactionsTable().getItems().size());
             String summary = summary().getText();
             assertTrue(summary.startsWith("Viewing Lajos"));
-            assertTrue(summary.contains("1 vehicle"));
+            assertTrue(summary.contains("2 vehicles"));
             assertTrue(summary.contains("1 payment method"));
             assertTrue(summary.contains("1 transaction"));
 
@@ -142,6 +142,28 @@ class AdminScreenControllerTest extends AbstractParkifyTest {
             assertTrue(summary.contains("0 vehicles"));
             assertTrue(summary.contains("0 payment methods"));
             assertTrue(summary.contains("0 transactions"));
+        });
+    }
+
+    @Test
+    void selectingACustomerWithOneCarUsesTheSingularVehicleLabel() {
+        Customer single = customerRepo.save(Customer.builder().name("Single").build());
+        carRepo.save(Car.builder()
+                .licensePlate("SINGLE1")
+                .manufacturer("Fiat")
+                .model("500")
+                .color("White")
+                .year(2020)
+                .customer(single)
+                .build());
+        loaded = FxTestSupport.load("AdminScreen");
+
+        JavaFxTestSupport.run(() -> {
+            picker().setValue(picker().getItems().stream()
+                    .filter(customer -> customer.getId() == single.getId())
+                    .findFirst()
+                    .orElseThrow());
+            assertTrue(summary().getText().contains("1 vehicle"));
         });
     }
 

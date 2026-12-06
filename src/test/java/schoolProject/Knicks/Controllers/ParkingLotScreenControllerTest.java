@@ -180,9 +180,13 @@ class ParkingLotScreenControllerTest extends AbstractParkifyTest {
             assertEquals(3, pane.getButtonTypes().size());
             assertFalse(pane.getStyleClass().isEmpty());
 
-            Car firstCar = controls.carPicker().getItems().get(0);
-            assertEquals(firstCar.getLicensePlate() + " \u00b7 Volkswagen Golf",
-                    controls.carPicker().getConverter().toString(firstCar));
+            assertEquals(2, controls.carPicker().getItems().size());
+            Car demoCar = controls.carPicker().getItems().stream()
+                    .filter(car -> "1-ABC-123".equals(car.getLicensePlate()))
+                    .findFirst()
+                    .orElseThrow();
+            assertEquals("1-ABC-123 \u00b7 Volkswagen Golf",
+                    controls.carPicker().getConverter().toString(demoCar));
             assertEquals("P-1", controls.carPicker().getConverter().toString(
                     Car.builder().licensePlate("P-1").build()));
             assertNull(controls.carPicker().getConverter().fromString("anything"));
@@ -308,6 +312,31 @@ class ParkingLotScreenControllerTest extends AbstractParkifyTest {
                 assertEquals("06:00", controls.startTime().getValue());
                 assertEquals(LocalDate.now().plusDays(1), controls.endDate().getValue());
                 assertEquals("08:00", controls.endTime().getValue());
+            }, null);
+        } finally {
+            TimeZone.setDefault(original);
+        }
+    }
+
+    @Test
+    void defaultBookingWindowKeepsAnInsideHoursSuggestion() {
+        TimeZone original = TimeZone.getDefault();
+        try {
+            int offset = 10 - LocalTime.now(ZoneOffset.UTC).getHour();
+            while (offset > 18) {
+                offset -= 24;
+            }
+            while (offset < -18) {
+                offset += 24;
+            }
+            TimeZone.setDefault(TimeZone.getTimeZone(ZoneOffset.ofHours(offset)));
+
+            LocalDate today = LocalDate.now();
+            clickTile("B-01", controls -> {
+                assertEquals(today, controls.startDate().getValue());
+                assertEquals("11:00", controls.startTime().getValue());
+                assertEquals(today, controls.endDate().getValue());
+                assertEquals("13:00", controls.endTime().getValue());
             }, null);
         } finally {
             TimeZone.setDefault(original);

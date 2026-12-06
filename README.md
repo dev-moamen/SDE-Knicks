@@ -64,7 +64,7 @@ mvn javafx:run
 
 Run from the project root so the database is created under `./data`.
 
-On first launch the app creates the schema and seeds the demo data: a customer account, one vehicle, one payment card, four floors with 50 bays, and one active demo reservation on `G-01`.
+On first launch the app creates the schema and seeds the demo data: a customer account, two vehicles (a Volkswagen Golf and a BMW M3), one payment card, four floors with 50 bays, and one active demo reservation on `G-01`.
 
 ## Demo accounts
 
@@ -130,7 +130,7 @@ Run the full build with coverage enforcement:
 ./mvnw verify
 ```
 
-`verify` runs the full suite (currently 165 tests) and enforces **100% JaCoCo line and branch coverage**. Tests use an in-memory H2 database and a JavaFX test harness.
+`verify` runs the full suite (currently 168 tests) and enforces **100% JaCoCo line and branch coverage**. Tests use an in-memory H2 database and a JavaFX test harness.
 
 ## Project structure
 

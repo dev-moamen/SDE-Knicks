@@ -43,8 +43,11 @@ class MyCarsScreenControllerTest extends AbstractParkifyTest {
     void initializeLoadsTheCustomersCars() {
         JavaFxTestSupport.run(() -> {
             TableView<Car> table = table();
-            assertEquals(1, table.getItems().size());
-            assertEquals("1-ABC-123", table.getItems().get(0).getLicensePlate());
+            assertEquals(2, table.getItems().size());
+            assertTrue(table.getItems().stream()
+                    .anyMatch(car -> "1-ABC-123".equals(car.getLicensePlate())));
+            assertTrue(table.getItems().stream()
+                    .anyMatch(car -> "B-58-BPS".equals(car.getLicensePlate())));
             assertNotNull(table.getPlaceholder());
             assertNotNull(table.getColumnResizePolicy());
         });
@@ -59,7 +62,7 @@ class MyCarsScreenControllerTest extends AbstractParkifyTest {
 
                 dialogs.verify(() -> UiDialogs.warning(any(), any(), any()));
             }
-            assertEquals(1, table().getItems().size());
+            assertEquals(2, table().getItems().size());
         });
     }
 
@@ -92,7 +95,7 @@ class MyCarsScreenControllerTest extends AbstractParkifyTest {
                 dialogs.verify(() -> UiDialogs.warning(any(), any(), any()),
                         org.mockito.Mockito.times(5));
             }
-            assertEquals(1, carRepo.count());
+            assertEquals(2, carRepo.count());
         });
     }
 
@@ -106,7 +109,7 @@ class MyCarsScreenControllerTest extends AbstractParkifyTest {
 
                 dialogs.verify(() -> UiDialogs.warning(any(), any(), any()));
             }
-            assertEquals(1, carRepo.count());
+            assertEquals(2, carRepo.count());
         });
     }
 
@@ -116,8 +119,8 @@ class MyCarsScreenControllerTest extends AbstractParkifyTest {
             fillAllFields();
             loaded.controller().loadCarInputs(new ActionEvent());
 
-            assertEquals(2, carRepo.count());
-            assertEquals(2, table().getItems().size());
+            assertEquals(3, carRepo.count());
+            assertEquals(3, table().getItems().size());
             assertEquals("", ((TextField) loaded.root().lookup("#licensePlateLoader")).getText());
             assertEquals("", ((TextField) loaded.root().lookup("#brandLoader")).getText());
             assertEquals("", ((TextField) loaded.root().lookup("#modelLoader")).getText());

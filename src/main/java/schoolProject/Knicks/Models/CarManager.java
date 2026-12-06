@@ -22,7 +22,25 @@ public class CarManager {
         if (car.getCustomer() == null) {
             car.setCustomer(customer);
         }
-        return carRepo.save(car);
+        Car saved = carRepo.save(car);
+        seedDemoBmw(customer);
+        return saved;
+    }
+
+    private void seedDemoBmw(Customer customer) {
+        Car bmw = carRepo.findById("B-58-BPS").orElseGet(() -> Car.builder()
+                .licensePlate("B-58-BPS")
+                .manufacturer("BMW")
+                .model("M3")
+                .color("Blue")
+                .year(2018)
+                .build());
+
+        // The BMW may already exist from an earlier run; attach the owner if needed.
+        if (bmw.getCustomer() == null) {
+            bmw.setCustomer(customer);
+        }
+        carRepo.save(bmw);
     }
 
     public void saveCar(Car car) {
