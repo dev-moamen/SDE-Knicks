@@ -8,6 +8,9 @@ Everything runs locally. The UI is native JavaFX, and application data is stored
 
 Moamen Fahmy · Omar Khodir · Matyas Grof-Tisza
 
+Presentation: https://docs.google.com/presentation/d/1So5CiXQYMqnAjftVlgz54Bj4hPUUhgB21UuGJfG1-zg/
+Presentation: https://docs.google.com/presentation/d/145QJ0awnj5NyNQ9vxqPss45f4JPbQPg5KphNmTMCbUY/
+
 ## Features
 
 ### Driver app
