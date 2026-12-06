@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane styleClass="login-screen" prefHeight="820.0" prefWidth="1180.0"
+          xmlns="http://javafx.com/javafx/26"
+          xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="schoolProject.Knicks.Controllers.CustomerRegisterScreenController">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="52.5" hgrow="ALWAYS"/>
+        <ColumnConstraints percentWidth="47.5" hgrow="ALWAYS"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+    <children>
+        <VBox styleClass="split-asphalt" GridPane.columnIndex="0">
+            <children>
+                <HBox styleClass="brand-hero" alignment="BOTTOM_LEFT" spacing="0.0"
+                      minWidth="0.0" prefWidth="0.0" maxWidth="Infinity">
+                    <children>
+                        <ImageView fitHeight="172.5" preserveRatio="true">
+                            <image>
+                                <Image url="@parkify-logo-hero.png"/>
+                            </image>
+                        </ImageView>
+                    </children>
+                </HBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="panel-intro" spacing="8.0">
+                    <children>
+                        <Label styleClass="eyebrow, eyebrow-on-dark" text="DRIVER ACCESS"/>
+                        <Label styleClass="panel-display" text="Join the lot." wrapText="true" maxWidth="Infinity"/>
+                        <Label styleClass="panel-body" wrapText="true" maxWidth="Infinity"
+                               text="Create an account to see live availability, reserve a spot, and keep your vehicles and payments in one place."/>
+                    </children>
+                </VBox>
+                <VBox styleClass="level-stack" spacing="8.0">
+                    <children>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-basement" text="B"/>
+                                <Label styleClass="level-name" text="Basement"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Compact + standard"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-ground" text="G"/>
+                                <Label styleClass="level-name" text="Ground"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Accessible + EV"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-one" text="1"/>
+                                <Label styleClass="level-name" text="Level 1"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Accessible + EV"/>
+                            </children>
+                        </HBox>
+                        <HBox styleClass="level-row" spacing="12.0" alignment="CENTER_LEFT">
+                            <children>
+                                <Label styleClass="level-key, level-key-rooftop" text="R"/>
+                                <Label styleClass="level-name" text="Rooftop"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Label styleClass="level-note" text="Open-air standard"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label styleClass="login-stamp" text="DRIVER APP"/>
+            </children>
+        </VBox>
+
+        <VBox styleClass="login-paper" GridPane.columnIndex="1">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Button fx:id="registerBack"
+                                mnemonicParsing="false"
+                                onAction="#switchToLoginScreen"
+                                styleClass="btn-back"
+                                text="←  Back to sign in"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label styleClass="app-bar-meta" text="DRIVER CONSOLE"/>
+                    </children>
+                </HBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <VBox styleClass="login-form" maxWidth="400.0">
+                    <children>
+                        <Label styleClass="eyebrow" text="CREATE DRIVER ACCOUNT"/>
+                        <Label styleClass="page-title" text="Create your account." wrapText="true"/>
+                        <Label styleClass="page-subtitle" wrapText="true"
+                               text="A name, an email, and a password are all you need to start parking."/>
+                        <VBox styleClass="field-group" spacing="6.0">
+                            <children>
+                                <Label styleClass="field-label" text="FULL NAME" labelFor="$nameField"/>
+                                <TextField fx:id="nameField" styleClass="field"
+                                           promptText="Jane Doe" maxWidth="Infinity"/>
+                            </children>
+                        </VBox>
+                        <VBox styleClass="field-group" spacing="6.0">
+                            <children>
+                                <Label styleClass="field-label" text="EMAIL" labelFor="$emailField"/>
+                                <TextField fx:id="emailField" styleClass="field"
+                                           promptText="jane@example.com" maxWidth="Infinity"/>
+                            </children>
+                        </VBox>
+                        <VBox styleClass="field-group" spacing="6.0">
+                            <children>
+                                <Label styleClass="field-label" text="PASSWORD" labelFor="$passwordField"/>
+                                <PasswordField fx:id="passwordField" styleClass="field"
+                                               promptText="At least 8 characters" maxWidth="Infinity"/>
+                            </children>
+                        </VBox>
+                        <VBox styleClass="field-group" spacing="6.0">
+                            <children>
+                                <Label styleClass="field-label" text="CONFIRM PASSWORD"
+                                       labelFor="$confirmPasswordField"/>
+                                <PasswordField fx:id="confirmPasswordField" styleClass="field"
+                                               promptText="Repeat your password" maxWidth="Infinity"/>
+                            </children>
+                        </VBox>
+                        <Label fx:id="errorLabel" styleClass="login-error" managed="true" visible="false"
+                               wrapText="true" maxWidth="400.0" minHeight="20.0"/>
+                        <Button fx:id="createAccountButton"
+                                defaultButton="true"
+                                mnemonicParsing="false"
+                                onAction="#register"
+                                styleClass="btn, btn-primary, login-button"
+                                text="Create account"
+                                maxWidth="Infinity"/>
+                        <Label styleClass="login-hint" wrapText="true" maxWidth="400.0"
+                               text="Passwords need at least 8 characters."/>
+                    </children>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label styleClass="page-footnote" text="Parkify driver app"/>
+            </children>
+        </VBox>
+    </children>
+</GridPane>

@@ -1,0 +1,9 @@
+# Local Python environment created by live_plate_reader.py -- not portable,
+# not committed. It is rebuilt automatically on each machine.
+.venv/
+
+__pycache__/
+*.py[cod]
+
+# Default output when pressing "s" without --snapshot-dir
+snapshots/

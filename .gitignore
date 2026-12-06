@@ -11,7 +11,6 @@ data/
 target/
 build/
 out/
-!.mvn/wrapper/maven-wrapper.jar   # keep the wrapper JAR if you use it
 !**/src/main/**/target/
 !**/src/test/**/target/
 
@@ -44,6 +43,9 @@ nbactions.xml
 
 # direnv
 .envrc
+.envrc.d/
+PRODUCT.md
+CHECKLIST.md
 
 # NetBeans specific
 /.nb-gradle/
@@ -79,7 +81,6 @@ image/
 # Miscellaneous / personal files you probably don’t want to version
 # -------------------------------------------------
 # Maven wrapper scripts (keep them, but you can ignore the .bat/.sh if you wish)
-.mvn/wrapper/maven-wrapper.properties
 
 # Gradle wrapper (if you use Gradle)
 gradle/
@@ -87,5 +88,37 @@ gradlew
 gradlew.bat
 gradle-wrapper.jar
 gradle-wrapper.properties
+
+## Spring-Boot
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
 
 # End of file
